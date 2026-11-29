@@ -11,7 +11,7 @@ export function normalize(v:unknown):Progress {
  intel:{...i,version:1,manual:Object.fromEntries(Object.entries(obj(i.manual)).filter(([,x])=>x==='yes'||x==='no')) as Record<string,string>,wishlist:list(i.wishlist),minimum:money(i.minimum)??0}};
 }
 export function read(){try{return normalize(JSON.parse(localStorage.getItem(KEY)||'null'))}catch{return normalize(null)}}
-export function write(s:Progress){const value={...s,ts:Date.now()};localStorage.setItem(KEY,JSON.stringify(value));return value}
+export function write(s:Progress){const value=normalize({...s,ts:Date.now()});localStorage.setItem(KEY,JSON.stringify(value));return value}
 export function backup(s:Progress){return JSON.stringify({format:'leonida-progress',version:1,exportedAt:new Date().toISOString(),progress:s},null,2)}
 export function restore(raw:string){const v=JSON.parse(raw);if(v?.format!=='leonida-progress'||v.version!==1||!v.progress||typeof v.progress!=='object'||Array.isArray(v.progress)||!['m','c','w'].every(k=>v.progress[k]&&typeof v.progress[k]==='object'&&!Array.isArray(v.progress[k])))throw Error('Backup inválido ou incompatível');return normalize(v.progress)}
 export function toggle(a:string[],id:string){return a.includes(id)?a.filter(x=>x!==id):[...a,id]}
