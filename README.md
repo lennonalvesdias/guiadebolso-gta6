@@ -16,7 +16,7 @@ Guia interativo de bolso para Grand Theft Auto VI, feito para usar no celular en
 
 ## Como usar
 
-A distribuição é um HTML autocontido. Catálogo e domínio são módulos em src/; após editar, rode `node scripts/sync.cjs` para atualizar index.html. Abra `index.html` no navegador ou publique com GitHub Pages.
+A distribuição usa HTML com assets locais para o Atlas ampliado. Catálogo e domínio são módulos em src/; após editar, rode `node scripts/sync.cjs` para atualizar index.html. Abra `index.html` no navegador ou publique com GitHub Pages.
 
 O progresso fica salvo no `localStorage` do navegador. Quando a página roda como artifact no Claude, o progresso também é gravado no próprio artifact.
 
@@ -52,3 +52,9 @@ GTA VI e Leonida são marcas da Rockstar Games. Projeto de fã, sem afiliação.
 - Explorar: heurística de até cinco pontos por distância euclidiana; não representa ruas, ETA ou disponibilidade.
 - Estado novo em `gta6guia.companion`, preservando chaves anteriores. Sem backend ou integração ao save.
 - Catálogo versionado em `src/catalog.js`, domínio puro em `src/core.js`; `node --test tests/core.test.cjs` e `node scripts/sync.cjs --check`. Amostra limitada até esclarecer licença/API.
+
+## Atlas de Leonida — base aberta
+
+Snapshot de 6.806 registros normalizados (5.838 locations + 1.021 places; 2 aliases e 51 duplicatas descartados, zero inválidos). Fonte: [Open GTA 6 Map (fbritoferreira e colaboradores)](https://github.com/fbritoferreira/gta6/tree/a1eda8d82b21e452be02196f0f26a7b120d72d6d), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Alterações: seleção de campos, normalização, deduplicação conservadora e namespace de IDs. Sem screenshots, tiles copiados ou descrições narrativas. O mapa é incorporado sob demanda, hospedado pela fonte. X/Y do provedor em escala 1024, Y para baixo; não mesclar com coordenadas antigas. Disponibilidade por missão não auditada; opt-in explícito por sessão em modo sem spoiler.
+
+Atualização revisável: `node scripts/import-open-map.cjs <SHA upstream>`; validar `node --test tests/*.test.cjs` e revisar diffs antes do merge. O snapshot funciona localmente sem rede (abra index.html junto das pastas src/ e data/); o iframe exige internet. O preview e o deploy incluem esses assets. Não sincroniza progresso com o site externo.

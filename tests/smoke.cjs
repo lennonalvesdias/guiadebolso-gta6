@@ -5,7 +5,7 @@ const { pathToFileURL } = require('node:url');
 const { resolve } = require('node:path');
 
 const target = process.argv[2] || pathToFileURL(resolve('index.html')).href;
-const tabs = ['inicio', 'missoes', 'mapa', 'carros', 'relogios', 'explorar', 'fontes'];
+const tabs = ['inicio', 'missoes', 'mapa', 'atlas', 'carros', 'relogios', 'explorar', 'fontes'];
 const errors = [];
 
 (async () => {
@@ -36,6 +36,21 @@ await page.locator('#budget-cash').fill('1000');
 await page.locator('#budget-reserve').fill('500');
 await page.locator('#budget-form button').click();
 if(!(await page.locator('#budget-summary').innerText()).includes('1.500'))errors.push('patrimônio');
+await page.evaluate(()=>location.hash='atlas');
+await page.locator('#open-consent').click();
+await page.locator('#open-list li').first().waitFor();
+if(await page.locator('#open-list li').count()>30)errors.push('atlas sem paginação');
+await page.locator('#open-list [data-open-action="favorite"]').first().click();
+await page.locator('#open-fav').check();
+if(await page.locator('#open-list [data-open-action="favorite"]').count()!==1)errors.push('favorito atlas');
+await page.locator('#open-fav').uncheck();
+await page.locator('#open-list [data-open-action="origin"]').first().click();
+if(await page.locator('#open-plan li').count()!==5)errors.push('roteiro atlas');
+await page.reload();
+if(await page.locator('#open-content').isVisible())errors.push('atlas vazou opt-in de spoiler');
+await page.locator('#open-consent').click();
+await page.locator('#open-fav').check();
+if(await page.locator('#open-list [data-open-action="favorite"]').count()!==1)errors.push('persistência atlas');
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
 if (overflow) errors.push('rolagem horizontal na largura de celular');
 await browser.close();

@@ -103,7 +103,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 <nav class="tabs" aria-label="Seções">
 <a href="#inicio" data-v="inicio">Início</a>
   <a href="#missoes" data-v="missoes">Missões</a>
-  <a href="#mapa" data-v="mapa">Mapa</a>
+  <a href="#mapa" data-v="mapa">Mapa</a><a href="#atlas" data-v="atlas">Atlas</a>
   <a href="#carros" data-v="carros">Carros</a>
   <a href="#relogios" data-v="relogios">Relógios</a>
   <a href="#explorar" data-v="explorar">Explorar</a><a href="#fontes" data-v="fontes">Fontes</a>
@@ -130,7 +130,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
   </section>
 
   <section id="v-mapa" hidden>
-    <h2>Mapa de Leonida</h2>
+    <h2>Mapa de Leonida</h2><div class="card"><h3>Atlas ampliado</h3><p class="note">Catálogo de locais, veículos e colecionáveis com mapa incorporado.</p><a href="#atlas">Abrir Atlas</a></div>
     <div class="card"><h3>Mapas do jogo</h3><p class="note">Abra a cartografia interativa da comunidade para conferir o ponto no cenário. Os mapas externos podem mostrar spoilers e exigem internet.</p><div id="map-sources"></div></div>
     <div class="card"><h3>Coordenadas publicadas</h3><p class="note">Amostra curada de pontos do GTA6 Atlas. X/Y pertencem ao jogo, não ao desenho abaixo. Não implicam disponibilidade no seu capítulo.</p><div class="row"><input type="search" id="geo-q" placeholder="Buscar ponto ou região" aria-label="Buscar coordenadas"><select id="geo-kind" aria-label="Categoria"><option value="">Todas</option><option value="car">Veículos</option><option value="shop">Oficinas</option><option value="home">Propriedades</option></select></div><div class="row"><select id="geo-region" aria-label="Região"><option value="">Todas as regiões</option></select><label><input type="checkbox" id="geo-fav"> Favoritos</label><label><input type="checkbox" id="geo-unvisited"> Não visitados</label></div><p class="note" id="geo-count"></p><p class="note">Diagrama X/Y proporcional, sem cartografia. Selecione um ponto na lista para destacá-lo.</p><svg id="geo-plot" viewBox="0 0 320 320" role="img" aria-label="Diagrama de coordenadas publicadas" style="display:block;width:100%;max-height:420px;background:var(--sea);border-radius:12px"></svg><ul class="list" id="geo-list"></ul></div>
     <h3>Referência regional (esquemática)</h3>
@@ -178,12 +178,22 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
     <p class="note">Crowex parodia a Rolex e a B&G Ark Royal, o Royal Oak da Audemars Piguet. A inspiração da Novak Laurent como marca ainda não foi confirmada.</p>
     <ul class="list" id="wlist"></ul>
   </section>
-  <section id="v-explorar" hidden><h2>Planejar exploração</h2><div class="card"><p class="note">Até cinco pontos não visitados. Ordem por distância em linha reta nas unidades X/Y da fonte, não por ruas ou tempo de viagem. Acesso não confirmado.</p><label for="plan-origin">Origem conhecida</label><select id="plan-origin"></select><label for="plan-kind">Objetivo</label><select id="plan-kind"><option value="">Todos</option><option value="car">Veículos</option><option value="shop">Oficinas</option><option value="home">Propriedades</option></select><label><input type="checkbox" id="plan-fav"> Apenas favoritos</label><ul class="list" id="plan-results"></ul></div></section><section id="v-fontes" hidden><h2>Fontes e confiança</h2><p class="note">Referências consultadas em 28/11/2026. A base local anterior ainda não foi validada item a item. Nenhum mapa externo é oficial da Rockstar.</p><div id="source-list"></div><div class="card"><h3>Como interpretar</h3><p>Coordenada publicada = valor informado por uma fonte comunitária; não é uma confirmação em gameplay. Referência regional = posição aproximada. Os números de pontos diferem entre provedores e não representam o total definitivo do jogo. Guias externos podem conter spoilers.</p></div></section>
+  <section id="v-atlas" hidden><h2>Atlas de Leonida</h2><div class="card"><p id="open-meta" class="note"></p><p class="note">Dados comunitários; disponibilidade por capítulo desconhecida. O mapa e a lista podem conter spoilers.</p><p class="note">Dados adaptados de <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener noreferrer">Open GTA 6 Map (fbritoferreira e colaboradores)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Coordenadas independentes do catálogo anterior.</p><button id="open-consent" class="go">Mostrar catálogo mesmo com possíveis spoilers</button></div><div id="open-content" hidden><div class="card"><h3>Mapa interativo</h3><p class="note">Mapa externo; exige internet. O progresso do mapa incorporado não é sincronizado com o guia.</p><button id="open-embed" class="own">Carregar mapa interativo</button> <a id="open-external" href="https://fbritoferreira.github.io/gta6/" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a><div id="open-frame"></div></div><div class="card"><h3>Buscar locais</h3><input type="search" id="open-q" placeholder="Nome, região ou tipo" aria-label="Buscar no Atlas"><div class="row"><select id="open-group" aria-label="Grupo"><option value="">Todos os grupos</option></select><select id="open-kind" aria-label="Categoria"><option value="">Todas as categorias</option></select><select id="open-area" aria-label="Região"><option value="">Todas as regiões</option></select><select id="open-confidence" aria-label="Confiança"><option value="">Todas as evidências</option><option value="community">Comunidade</option><option value="official">Oficial (fonte)</option><option value="press">Imprensa</option><option value="unverified">Não verificado</option><option value="unknown">Desconhecido</option></select></div><div class="row"><label><input id="open-fav" type="checkbox"> Favoritos</label><label><input id="open-remaining" type="checkbox"> Não visitados</label></div><p id="open-count" class="note" aria-live="polite"></p><ul class="list" id="open-list"></ul><button id="open-more" class="own" hidden>Mostrar mais 30</button></div><div class="card"><h3>Roteiro de exploração</h3><p id="open-origin" class="note">Selecione a origem em um resultado.</p><p class="note">Até cinco locais não visitados que atendam aos filtros, por proximidade em linha reta, não por ruas ou ETA.</p><ul id="open-plan" class="list"></ul></div></div></section><section id="v-explorar" hidden><h2>Planejar exploração</h2><div class="card"><p class="note">Até cinco pontos não visitados. Ordem por distância em linha reta nas unidades X/Y da fonte, não por ruas ou tempo de viagem. Acesso não confirmado.</p><label for="plan-origin">Origem conhecida</label><select id="plan-origin"></select><label for="plan-kind">Objetivo</label><select id="plan-kind"><option value="">Todos</option><option value="car">Veículos</option><option value="shop">Oficinas</option><option value="home">Propriedades</option></select><label><input type="checkbox" id="plan-fav"> Apenas favoritos</label><ul class="list" id="plan-results"></ul></div></section><section id="v-fontes" hidden><div class="card"><h3>Open GTA 6 Map</h3><p>Catálogo adaptado de <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener noreferrer">fbritoferreira e colaboradores</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Não inclui screenshots ou arte original da Rockstar.</p></div><h2>Fontes e confiança</h2><p class="note">Referências consultadas em 28/11/2026. A base local anterior ainda não foi validada item a item. Nenhum mapa externo é oficial da Rockstar.</p><div id="source-list"></div><div class="card"><h3>Como interpretar</h3><p>Coordenada publicada = valor informado por uma fonte comunitária; não é uma confirmação em gameplay. Referência regional = posição aproximada. Os números de pontos diferem entre provedores e não representam o total definitivo do jogo. Guias externos podem conter spoilers.</p></div></section>
   <p class="note">Catálogo local legado e referências comunitárias; consulte a aba Fontes para verificar a procedência.</p>
 </main>
 <div class="save" id="saved">Salvo</div>
 
 <script type="application/json" id="state" data-own="1">{"m":{},"w":{},"c":{},"spoil":true,"setup":false,"pct":null,"ts":0}</script>
+<script src="src/open-map.js" data-own="1"></script>
+<script src="data/open-map-meta.js" data-own="1"></script>
+<script src="data/open-map-0.js" data-own="1"></script>
+<script src="data/open-map-1.js" data-own="1"></script>
+<script src="data/open-map-2.js" data-own="1"></script>
+<script src="data/open-map-3.js" data-own="1"></script>
+<script src="data/open-map-4.js" data-own="1"></script>
+<script src="data/open-map-5.js" data-own="1"></script>
+<script src="data/open-map-6.js" data-own="1"></script>
+<script src="data/open-map-7.js" data-own="1"></script>
 <!-- BEGIN GENERATED CATALOG -->
 <script data-own="1">
 (function(root){
@@ -1070,11 +1080,48 @@ $('#map-sources').innerHTML=sourceRows(['gtabase-map','atlas','ggflex','mapgenie
 $('#mission-sources').innerHTML=sourceRows(['gtabase-missions','powerpyx','completion']);
 $('#source-list').innerHTML=sourceRows();
 ['geo-q','geo-kind'].forEach(id=>$('#'+id).addEventListener('input',renderGeo));
-const VIEWS=['inicio','missoes','mapa','carros','relogios','explorar','fontes'];
+/* Open Map is opt-in when spoiler protection is enabled. */
+let openRows=[],openCategories=[],openMeta=null,openOptIn=false,openLimit=30,openOrigin=null,openReady=false;
+try{openMeta=globalThis.OpenMapSnapshot.meta;openRows=OpenMap.validate(openMeta,globalThis.OpenMapSnapshot.rows);openCategories=openMeta.categories;openReady=true}catch(e){console.warn('Open map snapshot unavailable',e.message)}
+const openNames={community:'Comunidade',official:'Oficial (segundo a fonte)',press:'Imprensa',unverified:'Não verificado',unknown:'Desconhecido'};
+const openGroups={Collectibles:'Colecionáveis',Activities:'Atividades',Crime:'Crime no jogo',Places:'Locais e serviços',Other:'Outros'};
+function openOptions(id,values){$('#'+id).innerHTML+=values.map(([v,n])=>'<option value="'+esc(v)+'">'+esc(n)+'</option>').join('')}
+if(openReady){
+ openOptions('open-group',[...new Set(openCategories.map(c=>c.group))].map(v=>[v,openGroups[v]||v]));
+ openOptions('open-kind',openCategories.map(c=>[c.key,c.name]));
+ openOptions('open-area',[...new Set(openRows.map(r=>r[3]))].sort((a,b)=>a.localeCompare(b)).map(v=>[v,v]));
+}
+function openFilters(){return {query:$('#open-q').value,kind:$('#open-kind').value,area:$('#open-area').value,group:$('#open-group').value,confidence:$('#open-confidence').value,categories:openCategories,favorites:S.companion.favorites,visited:S.companion.visited,onlyFavorites:$('#open-fav').checked,hideVisited:$('#open-remaining').checked}}
+function openEmbed(row){
+ if(!openReady||(S.spoil&&!openOptIn))return;
+ const url=new URL(OpenMap.BASE);url.searchParams.set('embed','1');if(row)url.searchParams.set('id',row[0]);
+ const frame=document.createElement('iframe');frame.title='Mapa interativo de Leonida — Open GTA 6 Map';frame.src=url.href;frame.loading='lazy';frame.referrerPolicy='no-referrer';frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups');frame.style.cssText='width:100%;height:480px;border:0;display:block;margin-top:12px';
+ $('#open-frame').replaceChildren(frame);$('#open-external').href=row?OpenMap.url(row):OpenMap.BASE;
+}
+function renderOpenMap(){
+ $('#open-meta').textContent=openReady?openRows.length.toLocaleString('pt-BR')+' pontos importados · '+openCategories.length+' categorias na fonte · revisão '+openMeta.revision.slice(0,8):'Catálogo indisponível. Os demais recursos continuam funcionando.';
+ const allowed=openReady&&(!S.spoil||openOptIn);
+ $('#open-consent').hidden=!openReady||allowed;$('#open-content').hidden=!allowed;
+ if(!allowed){$('#open-frame').replaceChildren();return}
+ const s=S.companion,opts=openFilters(),rows=OpenMap.filter(openRows,opts);
+ $('#open-count').textContent=rows.length.toLocaleString('pt-BR')+' resultados · '+Math.min(openLimit,rows.length)+' exibidos';$('#open-more').hidden=rows.length<=openLimit;
+ const categories=new Map(openCategories.map(c=>[c.key,c.name]));
+ $('#open-list').innerHTML=rows.slice(0,openLimit).map(r=>{const id=OpenMap.id(r),fav=s.favorites.includes(id),vis=s.visited.includes(id);return '<li><div class="info"><div class="nm">'+esc(r[2])+'</div><div class="sub">'+esc(r[3])+' · '+esc(r[7]||categories.get(r[1])||r[1])+'</div><div class="note">'+esc(openNames[r[6]])+' · disponibilidade desconhecida</div>'+sourceLink(OpenMap.url(r),'Ponto na fonte')+'<div class="row"><button class="own" data-open-action="map" data-open-id="'+esc(r[0])+'">No mapa</button><button class="own" data-open-action="favorite" data-open-id="'+esc(r[0])+'" aria-pressed="'+fav+'">'+(fav?'Favorito':'Favoritar')+'</button><button class="own" data-open-action="visit" data-open-id="'+esc(r[0])+'" aria-pressed="'+vis+'">'+(vis?'Visitado':'Marcar visita')+'</button><button class="own" data-open-action="origin" data-open-id="'+esc(r[0])+'">Usar como origem</button></div></div></li>'}).join('')||'<li>Nenhum resultado.</li>';
+ const plan=OpenMap.nearest(openOrigin,OpenMap.filter(openRows,{...opts,hideVisited:true}),5);
+ $('#open-origin').textContent=openOrigin?'Origem: '+openOrigin[2]:'Selecione a origem em um resultado.';
+ $('#open-plan').innerHTML=plan.map((p,i)=>'<li><div class="info">'+(i+1)+'. '+esc(p.row[2])+'<div class="sub">'+esc(p.row[3])+' · '+p.distance.toFixed(1)+' unidades do mapa</div>'+sourceLink(OpenMap.url(p.row),'Ver ponto')+'</div></li>').join('')||'<li>Sem roteiro selecionado.</li>';
+}
+$('#open-consent').addEventListener('click',()=>{openOptIn=true;renderOpenMap()});
+$('#open-embed').addEventListener('click',()=>openEmbed(null));
+$('#open-more').addEventListener('click',()=>{openLimit+=30;renderOpenMap()});
+['open-q','open-group','open-kind','open-area','open-confidence','open-fav','open-remaining'].forEach(id=>$('#'+id).addEventListener('input',()=>{openLimit=30;renderOpenMap()}));
+$('#open-list').addEventListener('click',e=>{const b=e.target.closest('[data-open-action]');if(!b)return;const row=openRows.find(x=>x[0]===b.dataset.openId);if(!row)return;const action=b.dataset.openAction;if(action==='map'){openEmbed(row);$('#open-frame').scrollIntoView({block:'center',behavior:'smooth'});return}if(action==='origin'){openOrigin=row;renderOpenMap();$('#open-origin').scrollIntoView({block:'center',behavior:'smooth'});return}const key=action==='favorite'?'favorites':action==='visit'?'visited':null;if(!key)return;const id=OpenMap.id(row),a=S.companion[key];S.companion[key]=a.includes(id)?a.filter(x=>x!==id):[...a,id];persist();renderOpenMap();renderJourney()});
+
+const VIEWS=['inicio','missoes','mapa','atlas','carros','relogios','explorar','fontes'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='mapa'){renderMap();renderGeo()}if(v==='inicio')renderJourney();if(v==='explorar')renderPlanner()}
+  if(v==='mapa'){renderMap();renderGeo()}if(v==='inicio')renderJourney();if(v==='explorar')renderPlanner();if(v==='atlas')renderOpenMap()}
 addEventListener('hashchange',route);
 renderSetup();renderChaps();renderChapter();renderNow();renderCars();renderWatches();renderMap();renderGeo();renderPlanner();route();
 }
