@@ -1,0 +1,14 @@
+(function(root){
+'use strict';
+const states=['unconfirmed','registered','temporary','personal','sold'];
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function catalog(cars,vehicles){const byName=new Map(vehicles.map(v=>[norm(v.legacy),v])),seen=new Set();return [...cars.map(c=>{const v=byName.get(norm(c.name));if(v)seen.add(v.id);return {...c,source:v?.source,vehicleId:v?.id}}),...vehicles.filter(v=>!seen.has(v.id)).map(v=>({id:'intel:'+v.id,name:v.legacy,cls:v.class,area:v.area,spot:v.note,source:v.source,vehicleId:v.id}))]}
+function normalize(raw,marks,items,garages){const v=obj(raw),old=obj(v.vehicles),owned=obj(v.properties),valid=new Set(garages.map(g=>g.id)),vehicles={};for(const item of items){const r=obj(old[item.id]);if(states.includes(r.status))vehicles[item.id]={status:r.status,garage:valid.has(r.garage)?r.garage:''};else if(marks[item.id]===1)vehicles[item.id]={status:'unconfirmed',garage:''}}
+ const properties=Object.fromEntries(garages.filter(g=>owned[g.id]==='owned'||owned[g.id]==='not-owned').map(g=>[g.id,owned[g.id]]));const limit=Number.isInteger(v.limit)&&v.limit>=0&&v.limit<=100?v.limit:null;return {version:1,vehicles,properties,limit}}
+function status(g,s,player){if(s.properties[g.id]==='owned')return 'owned';if(s.properties[g.id]==='not-owned')return g.kind==='purchase'&&player.m[g.requires]?'available':'unconfirmed';if(g.kind==='story'&&player.m[g.requires])return 'owned';if(g.kind==='purchase'&&player.m[g.requires])return 'available';if(g.requires&&player.setup)return 'locked';return 'unconfirmed'}
+function summary(s,garages,player){const owned=garages.filter(g=>status(g,s,player)==='owned'),known=owned.reduce((n,g)=>n+(g.slots??0),0),unknown=owned.filter(g=>g.slots===null).length,registered=Object.values(s.vehicles).filter(v=>v.status==='registered').length,unconfirmed=Object.values(s.vehicles).filter(v=>v.status==='unconfirmed').length,capacity=s.limit??known;return {known,unknown,registered,unconfirmed,capacity,manual:s.limit!==null,free:Math.max(0,capacity-registered),over:Math.max(0,registered-capacity),owned:owned.length}}
+function setVehicle(s,id,status,garage=''){const vehicles={...s.vehicles};if(status==='none')delete vehicles[id];else if(states.includes(status))vehicles[id]={status,garage:status==='registered'||status==='temporary'?garage:''};return {...s,vehicles}}
+function occupancy(s,id){return Object.values(s.vehicles).filter(v=>v.garage===id&&['registered','temporary'].includes(v.status)).length}
+const api={catalog,normalize,status,summary,setVehicle,occupancy};if(typeof module==='object'&&module.exports)module.exports=api;else root.GTAGarage=api;
+})(globalThis);

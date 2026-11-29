@@ -1,0 +1,240 @@
+{
+  "revision": "a1eda8d82b21e452be02196f0f26a7b120d72d6d",
+  "source": "https://github.com/fbritoferreira/gta6",
+  "references": {
+    "c0": [
+      {
+        "point": "standout-vehicle-051",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-051.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c1": [
+      {
+        "point": "standout-vehicle-044",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-044.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c6": [
+      {
+        "point": "standout-vehicle-090",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-090.webp",
+        "label": "Captura da variante/modelo na fonte"
+      },
+      {
+        "point": "standout-vehicle-240",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-240.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c9": [
+      {
+        "point": "standout-vehicle-052",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-052.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c10": [
+      {
+        "point": "standout-vehicle-053",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-053.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c11": [
+      {
+        "point": "standout-vehicle-040",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-040.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c13": [
+      {
+        "point": "standout-vehicle-121",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-121.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c16": [
+      {
+        "point": "vehicle-spawn-118",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-118.webp",
+        "label": "Captura da variante/modelo na fonte"
+      },
+      {
+        "point": "vehicle-spawn-102",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-spawn-102.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c19": [
+      {
+        "point": "standout-vehicle-062",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-062.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c24": [
+      {
+        "point": "standout-vehicle-045",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-045.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c34": [
+      {
+        "point": "standout-vehicle-032",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-032.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c35": [
+      {
+        "point": "standout-vehicle-055",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-055.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c36": [
+      {
+        "point": "standout-vehicle-041",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-041.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c38": [
+      {
+        "point": "standout-vehicle-048",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-048.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c45": [
+      {
+        "point": "standout-vehicle-034",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-034.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c55": [
+      {
+        "point": "standout-vehicle-082",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-082.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c60": [
+      {
+        "point": "standout-vehicle-238",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-238.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c61": [
+      {
+        "point": "standout-vehicle-039",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-039.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c70": [
+      {
+        "point": "standout-vehicle-254",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-254.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c72": [
+      {
+        "point": "standout-vehicle-037",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-037.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "c77": [
+      {
+        "point": "standout-vehicle-083",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-083.webp",
+        "label": "Captura da variante/modelo na fonte"
+      }
+    ],
+    "w0": [
+      {
+        "point": "luxury-watch-006",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-luxury-watch-006.webp",
+        "label": "Captura do modelo/local na fonte; variante e local podem divergir"
+      }
+    ],
+    "w3": [
+      {
+        "point": "luxury-watch-027",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-luxury-watch-027.webp",
+        "label": "Captura do modelo/local na fonte; variante e local podem divergir"
+      }
+    ],
+    "w10": [
+      {
+        "point": "luxury-watch-009",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-luxury-watch-009.webp",
+        "label": "Captura do modelo/local na fonte; variante e local podem divergir"
+      }
+    ],
+    "w11": [
+      {
+        "point": "luxury-watch-009",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-luxury-watch-009.webp",
+        "label": "Captura do modelo/local na fonte; variante e local podem divergir"
+      }
+    ],
+    "w13": [
+      {
+        "point": "luxury-watch-003",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-luxury-watch-003.webp",
+        "label": "Captura do modelo/local na fonte; variante e local podem divergir"
+      }
+    ],
+    "w18": [
+      {
+        "point": "luxury-watch-003",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-luxury-watch-003.webp",
+        "label": "Captura do modelo/local na fonte; variante e local podem divergir"
+      }
+    ],
+    "w19": [
+      {
+        "point": "luxury-watch-034",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-luxury-watch-034.webp",
+        "label": "Captura do modelo/local na fonte; variante e local podem divergir"
+      }
+    ],
+    "w20": [
+      {
+        "point": "luxury-watch-035",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-luxury-watch-035.webp",
+        "label": "Captura do modelo/local na fonte; variante e local podem divergir"
+      }
+    ],
+    "w23": [
+      {
+        "point": "luxury-watch-009",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-luxury-watch-009.webp",
+        "label": "Captura do modelo/local na fonte; variante e local podem divergir"
+      }
+    ],
+    "w24": [
+      {
+        "point": "luxury-watch-035",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-luxury-watch-035.webp",
+        "label": "Captura do modelo/local na fonte; variante e local podem divergir"
+      }
+    ],
+    "w25": [
+      {
+        "point": "luxury-watch-027",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-luxury-watch-027.webp",
+        "label": "Captura do modelo/local na fonte; variante e local podem divergir"
+      }
+    ]
+  }
+}
