@@ -4,30 +4,37 @@ const target=process.argv[2],server=target?null:http.createServer((req,res)=>{tr
 (async()=>{
  if(server)await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const url=target?target.replace(/\/?$/,'/'): 'http://127.0.0.1:'+server.address().port+'/';
- const browser=await (process.env.LEONIDA_BROWSER==='webkit'?webkit:chromium).launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{});
+ const isWebKit=process.env.LEONIDA_BROWSER==='webkit';
+ const browser=await (isWebKit?webkit:chromium).launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{});
  try{
-  const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1});
+  // WebKit smoke tests networked UI only. Chromium retains the actual offline/SW test.
+  const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,serviceWorkers:isWebKit?'block':'allow'});
   const page=await ctx.newPage(),errors=[],tiles=[];
+  const tilePattern=/^https:\/\/fbritoferreira\.github\.io\/gta6\/tiles(?:-low)?\/night\/-?\d+\/-?\d+,-?\d+,-?\d+\.webp$/;
+  const fixture='<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#253348"/></svg>';
   page.on('pageerror',e=>errors.push(e.message));
-  await ctx.route('https://fbritoferreira.github.io/gta6/**',route=>{if(/\/tiles(?:-low)?\/(night|day)\//.test(route.request().url()))tiles.push(route.request().url());return route.fulfill({status:200,contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a2qsAAAAASUVORK5CYII=','base64')})});
+  await ctx.route('https://fbritoferreira.github.io/gta6/**',route=>{if(/\/tiles(?:-low)?\/(night|day)\//.test(route.request().url()))tiles.push(route.request().url());return route.fulfill({status:200,contentType:'image/svg+xml',body:fixture})});
   await page.addInitScript(()=>{if(!localStorage.getItem('gta6guia'))localStorage.setItem('gta6guia',JSON.stringify({m:{'1:Prologue':1},w:{w0:1},c:{c0:1},setup:true,spoil:true,ts:1,companion:{cash:1000,reserve:500,favorites:[],visited:[]},intel:{minimum:0,wishlist:[],manual:{}}}))});
   await page.goto(url);await page.getByRole('heading',{name:'Central de comando'}).waitFor();
   assert.ok((await page.locator('main').innerText()).includes('1/91'));
-  await page.screenshot({path:'preview-home-mobile.png',fullPage:true});
+  await page.screenshot({path:'preview-home-mobile-'+(isWebKit?'webkit':'chromium')+'.png',fullPage:true});
   const go=async hash=>{await page.evaluate(h=>location.hash=h,hash);await page.waitForFunction(h=>location.hash==='#'+h,hash)};
   await go('atlas');await page.getByRole('button',{name:'Mostrar Atlas com possíveis spoilers'}).waitFor();
   assert.equal(await page.locator('.native-map').count(),0);
+  // Listen before mounting Leaflet; DOM insertion is not a network completion signal.
+  const firstTile=page.waitForResponse(r=>tilePattern.test(r.url())&&r.status()===200,{timeout:20000});
   await page.getByRole('button',{name:'Mostrar Atlas com possíveis spoilers'}).click();
   await page.locator('.native-map.leaflet-container').waitFor();
+  await firstTile;
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('img.leaflet-tile-loaded')).some(img=>img.complete&&img.naturalWidth>0));
   await page.getByRole('button',{name:'Garage Hunt'}).click();
   await page.getByRole('heading',{name:'Resultados'}).waitFor();
   assert.ok((await page.locator('.filters').innerText()).includes('455 pontos'));
-  await page.waitForFunction(()=>!!document.querySelector('.leaflet-tile'));
-  assert.ok(tiles.some(u=>/\/tiles(?:-low)?\/night\/-?\d+\/-?\d+,-?\d+,-?\d+\.webp$/.test(u)), 'native tile contract');
+  assert.ok(tiles.some(u=>tilePattern.test(u)), 'native tile contract');
   await page.locator('.atlas-result').first().getByRole('button',{name:'☆',exact:true}).click();
   await page.locator('.atlas-result').first().getByRole('button',{name:'Origem',exact:true}).click();
   assert.equal(await page.locator('.route-pin').count(),5);
-  await page.screenshot({path:'preview-atlas-mobile.png',fullPage:false});
+  await page.screenshot({path:'preview-atlas-mobile-'+(isWebKit?'webkit':'chromium')+'.png',fullPage:false});
   await page.reload();await page.getByRole('button',{name:'Mostrar Atlas com possíveis spoilers'}).waitFor();
   await page.getByRole('button',{name:'Mostrar Atlas com possíveis spoilers'}).click();
   await page.getByLabel('Favoritos',{exact:true}).check();
@@ -41,7 +48,7 @@ const target=process.argv[2],server=target?null:http.createServer((req,res)=>{tr
   const dl=page.waitForEvent('download');await page.getByRole('button',{name:'Exportar progresso'}).click();const d=await dl;assert.equal(d.suggestedFilename(),'leonida-progress.json');
   await go('inicio');await page.getByRole('heading',{name:'Central de comando'}).waitFor();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile overflow');
-  await page.setViewportSize({width:1280,height:900});await page.screenshot({path:'preview-home-desktop.png',fullPage:true});
+  await page.setViewportSize({width:1280,height:900});await page.screenshot({path:'preview-home-desktop-'+(isWebKit?'webkit':'chromium')+'.png',fullPage:true});
   if(!target&&process.env.LEONIDA_BROWSER!=='webkit'){
    await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
    await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
