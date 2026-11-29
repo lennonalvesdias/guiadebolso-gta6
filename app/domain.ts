@@ -1,9 +1,12 @@
 import raw from './generated/campaign.json';
+import missionTitles from '../data/mission-titles-pt-br.json';
 import type {Chapter,LegacyCar,Watch,Vehicle,Rule,Progress,AtlasRow} from './types';
 import '../src/intel.js';
 type Intel={profiles:Record<string,Record<string,number>>;scoreRank:(rows:Vehicle[],weights:Record<string,number>)=>{id:string;score:number}[];progression:(m:Record<string,number>,c:number,manual:Record<string,string>,setup:boolean)=>Rule[];tasks:(m:Record<string,number>,c:number,manual:Record<string,string>,setup:boolean)=>Rule[];access:(v:Vehicle,r:Rule[])=>{entry:string;registration:string;spawn:string};budget:(cash:number|null,reserve:number|null,cost:number|null,min:number)=>{status:string;remaining:number|null;total:number|null}};
 export const intel=(globalThis as unknown as {GTAIntel:Intel}).GTAIntel;
 export const chapters=raw.chapters as Chapter[],cars=raw.cars as LegacyCar[],watches=raw.watches as Watch[],vehicles=raw.vehicles as Vehicle[];
+const localizedMissions: Readonly<Record<string,string>> = missionTitles;
+export const missionTitle=(chapter:number,name:string)=>localizedMissions[chapter+':'+name]??name;
 export const all=chapters.flatMap(c=>c.m.map(n=>({c:c.n,n,key:c.n+':'+n})));
 export const context=(s:Progress)=>{const next=all.find(m=>!s.m[m.key]);const chapter=next?.c??5;return {next,chapter,complete:all.filter(m=>s.m[m.key]).length,total:all.length,unlocks:intel.progression(s.m,chapter,s.intel.manual,s.setup),tasks:intel.tasks(s.m,chapter,s.intel.manual,s.setup)}};
 export const labels:Record<string,string>={available:'Liberado',locked:'Bloqueado',conditional:'Condicional',unknown:'Desconhecido',completed:'Concluído',missable:'Prioridade',expired:'Janela encerrada (se não concluído)'};

@@ -95,3 +95,7 @@ A garagem separa registros WAiNK, veículos pessoais, temporários, vendidos e m
 
 ### Garagem inteligente e visual
 Comparação de um alvo com todos ou um dos carros registrados, usando somente as 29 fichas com métricas documentadas. Custos de registro e venda (valor de veículo roubado, não revenda garantida) são exibidos quando conhecidos; não usa preços do catálogo legado como confirmados. Sugestão de substituição depende de métricas completas do perfil e vaga conhecida. Preview externo sob demanda, atribuição, fallback e fotos pessoais em IndexedDB (JPEG data URL; compatibilidade de leitura com Blob antigo). Imagens externas não são re-hospedadas, não fazem parte do backup/cache, e não foram inspecionadas individualmente dentro do jogo.
+
+A Campanha usa títulos PT-BR documentados pela comunidade e descrições em português para tarefas sem título localizado confirmado. A busca aceita também o nome em inglês. Os identificadores internos continuam vinculados ao catálogo original e ao progresso salvo. [Gameta](https://gameta.gg/pt-br/gta6/missions/) · [GTA6 Solutions](https://gta6solutions.com/pt-br/wiki/guia-missoes/) · [Wikily](https://wikily.gg/pt-br/gta-6/story/missions)
+
+O Atlas usa rótulos PT-BR para os filtros e os descritores genéricos de pontos. A busca reconhece também os termos originais. Nomes próprios, títulos individuais sem equivalência confirmada e os dados do snapshot preservam a grafia da fonte. [GTABase em português](https://www.gtabase.com/pt/gta-6/mapa/) · [Antihype](https://antihype.com.br/jogos/gta-6/mapa-interativo/)
