@@ -102,14 +102,14 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 </header>
 <nav class="tabs" aria-label="Seções">
 <a href="#inicio" data-v="inicio">Início</a>
-  <a href="#missoes" data-v="missoes">Missões</a>
+  <a href="#missoes" data-v="missoes">Missões</a><a href="#progresso" data-v="progresso">Progresso</a>
   <a href="#mapa" data-v="mapa">Mapa</a><a href="#atlas" data-v="atlas">Atlas</a>
-  <a href="#carros" data-v="carros">Carros</a>
+  <a href="#carros" data-v="carros">Carros</a><a href="#inteligencia" data-v="inteligencia">Comparador</a><a href="#economia" data-v="economia">Economia</a>
   <a href="#relogios" data-v="relogios">Relógios</a>
   <a href="#explorar" data-v="explorar">Explorar</a><a href="#fontes" data-v="fontes">Fontes</a>
 </nav>
 <main>
-<section id="v-inicio" hidden><h2>Sua jornada</h2><div id="journey"></div><div class="card"><h3>Patrimônio</h3><p class="note">Controle manual, sem conexão ao save.</p><form id="budget-form"><label for="budget-cash">Dinheiro disponível ($)</label><input id="budget-cash" type="number" min="0" step="0.01"><label for="budget-reserve">Reserva ($)</label><input id="budget-reserve" type="number" min="0" step="0.01"><button type="submit" class="go">Salvar patrimônio</button></form><p id="budget-summary" class="note"></p></div></section>
+<section id="v-inicio" hidden><h2>Sua jornada</h2><div id="journey"></div><div class="card"><h3>Prioridades e desbloqueios</h3><div id="priority-summary"></div><a href="#progresso">Abrir motor de progressão</a></div><div class="card"><h3>Patrimônio</h3><p class="note">Controle manual, sem conexão ao save.</p><form id="budget-form"><label for="budget-cash">Dinheiro disponível ($)</label><input id="budget-cash" type="number" min="0" step="0.01"><label for="budget-reserve">Reserva ($)</label><input id="budget-reserve" type="number" min="0" step="0.01"><button type="submit" class="go">Salvar patrimônio</button></form><p id="budget-summary" class="note"></p></div></section>
   <section id="v-missoes">
     <div class="row" style="justify-content:space-between">
       <h2>Missões</h2>
@@ -149,10 +149,10 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
     <ul class="list" id="mlist"></ul>
   </section>
 
-  <section id="v-carros" hidden>
+  <section id="v-progresso" hidden><h2>Motor de progressão</h2><p class="note">Regras auditadas em 28/11/2026. O estado é inferido das missões marcadas e das confirmações manuais, não do save. Capítulos futuros são ocultos no modo sem spoiler.</p><div class="card"><h3>Recursos desbloqueados</h3><div id="intel-unlocks"></div></div><div class="card"><h3>Conteúdo perdível</h3><div id="intel-tasks"></div><p class="note">Um item não marcado pode já ter sido realizado no jogo. A ausência de alerta não garante que não haja outros itens perdíveis.</p></div></section><section id="v-inteligencia" hidden><h2>Inteligência de veículos</h2><div class="card"><p class="note">Amostra auditada de cinco variantes, não ranking global. Notas do jogo de 0–10, não km/h. Armazenamento é o valor informado na ficha, sem assumir equivalência em bolsas. Localização não garante spawn.</p><label for="intel-metric">Ordenar por</label><select id="intel-metric"><option value="speed">Velocidade (nota)</option><option value="acceleration">Aceleração</option><option value="handling">Asfalto</option><option value="offroad">Off-road</option><option value="strength">Resistência</option><option value="storage">Armazenamento</option><option value="registration">Menor custo de registro</option><option value="sale">Maior valor de venda</option></select><label><input type="checkbox" id="intel-wish-only"> Só lista de desejos</label><div id="intel-ranking"></div></div><div class="card"><h3>Comparar lado a lado</h3><div class="row"><select id="intel-a" aria-label="Veículo A"></select><select id="intel-b" aria-label="Veículo B"></select></div><div id="intel-comparison"></div></div></section><section id="v-economia" hidden><h2>Economia</h2><div class="card"><h3>Simular registro ou despesa</h3><p class="note">Usa dinheiro disponível informado em Início; reserva separada não é usada para pagar. Não executa compra nem altera saldo.</p><div id="intel-cash"></div><label for="intel-buy">Veículo (preço documentado)</label><select id="intel-buy"><option value="">Despesa manual</option></select><label for="intel-cost">Custo ($)</label><input id="intel-cost" type="number" min="0" step="0.01"><label for="intel-min">Saldo mínimo desejado ($)</label><input id="intel-min" type="number" min="0" step="0.01"><div id="intel-budget"></div><a href="#inicio">Atualizar saldos</a></div><div class="card"><h3>Oportunidades de dinheiro</h3><div id="intel-income"></div><p class="note">Valores são referências brutas, não garantia de lucro. Confirme requisitos e condição do veículo.</p></div></section><section id="v-carros" hidden>
     <h2>Carros especiais (Standout)</h2>
     <p class="note">Dados locais anteriores à revisão: preços, requisitos e locais ainda precisam de validação por veículo.</p>
-    <p class="note">Cada standout nasce sempre no mesmo lugar e reaparece depois de um tempo. Mire no veículo para ver nome, segurança e valor. Venda na oficina do Randy ou registre para guardar. Só dá pra registrar depois de “Moses” (cap. 2), e carros com “Clonador” só saem depois de liberar o clonador de chave no cap. 3.</p>
+    <p class="note">Cada standout nasce sempre no mesmo lugar e reaparece depois de um tempo. Mire no veículo para ver nome, segurança e valor. Venda na oficina do Randy ou registre para guardar. Registro de veículos depende do tipo de rastreador e dos desbloqueios. Consulte o motor de progressão e confirme a segurança no WAiNK.</p>
     <div class="row" style="margin:10px 0">
       <input type="search" id="cq" placeholder="Buscar carro, região ou carro real (ex.: Ferrari)…" aria-label="Buscar carro">
       <select id="cc" aria-label="Classe"></select>
@@ -194,6 +194,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 <script src="data/open-map-5.js" data-own="1"></script>
 <script src="data/open-map-6.js" data-own="1"></script>
 <script src="data/open-map-7.js" data-own="1"></script>
+<script src="src/intel.js" data-own="1"></script>
 <!-- BEGIN GENERATED CATALOG -->
 <script data-own="1">
 (function(root){
@@ -817,7 +818,7 @@ W.forEach(w=>w.insp=inspWatch(w.name));C.forEach(c=>c.insp=inspCar(c.name));
 let S;
 try{S=JSON.parse($('#state').textContent)}catch(e){S={m:{},w:{},c:{},spoil:true,ts:0}}
 try{const loc=JSON.parse(localStorage.getItem('gta6guia')||'null');if(loc&&loc.ts>S.ts)S=loc}catch(e){}
-S.m=S.m||{};S.w=S.w||{};S.c=S.c||{};S.companion=GTACore.state(S.companion);
+S.m=S.m||{};S.w=S.w||{};S.c=S.c||{};S.companion=GTACore.state(S.companion);S.intel=GTAIntel.state(S.intel);
 let art=null;
 if(window.claude&&claude.use)claude.use('artifact').then(a=>{art=a}).catch(()=>{});
 let pubT=null;
@@ -875,12 +876,12 @@ function renderNow(){
   $('#now').hidden=!S.setup;
   $('#wprog').textContent=`${dw} de 34 relógios${dw>=20?' · meta de ambos os cheats atingida (liberação após a história)':dw>=10?' · meta de “Avançar o tempo” atingida · faltam '+(20-dw)+' para o próximo':' · faltam '+(10-dw)+' para o 1º cheat'}`;
   $('#wbar').style.width=pct(dw,34)+'%';
-  $('#spoil').setAttribute('aria-pressed',S.spoil);renderJourney();
+  $('#spoil').setAttribute('aria-pressed',S.spoil);renderJourney();renderIntel();
 }
 $('#chaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curCh=+b.dataset.c;renderChaps();renderChapter()});
 $('#chapbody').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;
   if(e.target.checked)S.m[k]=1;else delete S.m[k];persist();renderChaps();renderChapter();renderNow()});
-$('#spoil').addEventListener('click',()=>{S.spoil=!S.spoil;persist();renderChapter();renderNow();renderMap();renderGeo()});
+$('#spoil').addEventListener('click',()=>{S.spoil=!S.spoil;persist();renderChapter();renderNow();renderMap();renderGeo();renderOpenMap()});
 
 /* ---------- LISTAS ---------- */
 const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
@@ -903,7 +904,7 @@ function renderWatches(){
 $('#cc').innerHTML='<option value="">Todas as classes</option>'+[...new Set(C.map(c=>c.cls))].map(c=>`<option>${esc(c)}</option>`).join('');
 ['cq','cc','co'].forEach(i=>$('#'+i).addEventListener('input',renderCars));
 ['wq','wo'].forEach(i=>$('#'+i).addEventListener('input',renderWatches));
-document.addEventListener('click',e=>{const b=e.target.closest('.own');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('.own[data-kind][data-id]');if(!b)return;
   const st=b.dataset.kind==='c'?S.c:S.w,id=b.dataset.id;if(st[id])delete st[id];else st[id]=1;
   persist();renderNow();renderCars();renderWatches();renderMap();if(selId===id)showDet(id)});
 
@@ -1022,7 +1023,7 @@ function renderSetup(){
 }
 function applySetup(){
   const last=sc>=1&&sc<=5?+($('#slast')?.value??-1):-1;
-  S.m={};
+  S.m=Object.fromEntries(CH.flatMap(c=>c.opt.map(n=>[mk(c.n,n),S.m[mk(c.n,n)]])).filter(([,v])=>v));
   CH.forEach(c=>c.m.forEach((n,i)=>{if(sc===9||c.n<sc||(c.n===sc&&i<=last))S.m[mk(c.n,n)]=1}));
   const p=parseFloat(String($('#spct').value).replace(',','.'));S.pct=isNaN(p)?null:Math.min(100,Math.max(0,p));
   S.setup=true;curCh=(nextMain()||{c:5}).c;persist();
@@ -1117,11 +1118,50 @@ $('#open-more').addEventListener('click',()=>{openLimit+=30;renderOpenMap()});
 ['open-q','open-group','open-kind','open-area','open-confidence','open-fav','open-remaining'].forEach(id=>$('#'+id).addEventListener('input',()=>{openLimit=30;renderOpenMap()}));
 $('#open-list').addEventListener('click',e=>{const b=e.target.closest('[data-open-action]');if(!b)return;const row=openRows.find(x=>x[0]===b.dataset.openId);if(!row)return;const action=b.dataset.openAction;if(action==='map'){openEmbed(row);$('#open-frame').scrollIntoView({block:'center',behavior:'smooth'});return}if(action==='origin'){openOrigin=row;renderOpenMap();$('#open-origin').scrollIntoView({block:'center',behavior:'smooth'});return}const key=action==='favorite'?'favorites':action==='visit'?'visited':null;if(!key)return;const id=OpenMap.id(row),a=S.companion[key];S.companion[key]=a.includes(id)?a.filter(x=>x!==id):[...a,id];persist();renderOpenMap();renderJourney()});
 
-const VIEWS=['inicio','missoes','mapa','atlas','carros','relogios','explorar','fontes'];
+/* Progression, vehicle comparison and economy UI. */
+GTAIntel.validate();
+const labels={available:'Liberado',locked:'Bloqueado',conditional:'Condicional',unknown:'Desconhecido',completed:'Concluído',missable:'Prioridade / perdível',expired:'Janela encerrada (se não concluído)'};
+const metricLabels={speed:'Velocidade',acceleration:'Aceleração',handling:'Asfalto',offroad:'Off-road',strength:'Resistência',storage:'Armazenamento',registration:'Registro ($)',sale:'Venda ($)'};
+const cashfmt=n=>Number.isFinite(n)?'$ '+n.toLocaleString('pt-BR',{maximumFractionDigits:2}):'—';
+const metricfmt=(key,n)=>Number.isFinite(n)?(['registration','sale'].includes(key)?cashfmt(n):String(n).replace('.',',')):'—';
+const selectManual=(key,value)=>'<label>Confirmação no jogo<select data-intel-manual="'+esc(key)+'"><option value="">Não informado</option><option value="yes" '+(value==='yes'?'selected':'')+'>Sim / apareceu</option><option value="no" '+(value==='no'?'selected':'')+'>Não / ainda não</option></select></label>';
+function intelContext(){const p=GTACore.campaign(CH,S.m),chapter=p.finished?5:p.chapter;return {chapter,unlocks:GTAIntel.progression(S.m,chapter,S.intel.manual,S.setup),tasks:GTAIntel.tasks(S.m,chapter,S.intel.manual,S.setup)}}
+function renderIntel(){
+ const ctx=intelContext(),visible=r=>!S.spoil||r.chapter<=ctx.chapter,unlocks=ctx.unlocks.filter(visible),tasks=ctx.tasks.filter(visible),important=tasks.filter(t=>t.status==='missable');
+ $('#priority-summary').innerHTML=!S.setup?'<p>Configure sua campanha primeiro.</p>':'<p>'+important.length+' alertas de conteúdo perdível · '+unlocks.filter(r=>r.status==='available').length+' recursos liberados pelas regras auditadas.</p>'+important.map(t=>'<p><b>'+esc(t.title)+'</b> · confira a janela no jogo.</p>').join('');
+ const ruleCard=r=>'<div style="border-bottom:1px solid var(--line);padding:10px 0"><b>'+esc(r.title)+'</b><div class="note">'+esc(labels[r.status])+'</div><p class="note">'+esc(r.note)+'</p>'+sourceLink(r.source,'Guia da fonte (pode conter spoilers)')+(r.manual&&r.status!=='completed'&&r.status!=='expired'?selectManual(r.manual,S.intel.manual[r.manual]):'')+'</div>';
+ $('#intel-unlocks').innerHTML=unlocks.map(ruleCard).join('')||'<p class="note">Nenhuma regra visível.</p>';
+ $('#intel-tasks').innerHTML=tasks.map(ruleCard).join('')||'<p class="note">Nenhuma janela auditada neste capítulo.</p>';
+ const metric=$('#intel-metric').value||'speed',rows=GTAIntel.vehicles.filter(v=>!$('#intel-wish-only').checked||S.intel.wishlist.includes(v.id));
+ const ranked=GTAIntel.rank(rows,metric),missing=rows.length-ranked.length;
+ $('#intel-ranking').innerHTML='<p class="note">'+ranked.length+' veículos com dado comparável; '+missing+' sem dado para este critério.</p>'+ranked.map(v=>{const a=GTAIntel.access(v,ctx.unlocks),wish=S.intel.wishlist.includes(v.id),legacy=C.find(c=>c.name===v.legacy);return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>'+esc(v.legacy)+'</b><div class="sub">'+esc(v.area)+' · '+esc(metricLabels[metric])+': '+metricfmt(metric,v[metric])+'</div><p class="note">Acesso: '+labels[a.entry]+' · registro: '+labels[a.registration]+' · spawn não validado'+(legacy&&S.c[legacy.id]?' · marcado na garagem':'')+'</p><p class="note">'+esc(v.note)+'</p>'+sourceLink(v.source,'Ficha GTABase')+'<div class="row"><button class="own" data-intel-wish="'+v.id+'" aria-pressed="'+wish+'">'+(wish?'Na lista de desejos':'Adicionar desejo')+'</button><button class="own" data-intel-atlas="'+v.id+'">Buscar no Atlas</button>'+(Number.isFinite(v.registration)?'<button class="own" data-intel-cost="'+v.id+'">Simular registro</button>':'')+'</div></div>'}).join('');
+ const a=GTAIntel.vehicles.find(v=>v.id===$('#intel-a').value),b=GTAIntel.vehicles.find(v=>v.id===$('#intel-b').value);
+ $('#intel-comparison').innerHTML=!a||!b?'<p>Selecione dois veículos.</p>':'<div class="note" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th>Critério</th><th>'+esc(a.legacy)+'</th><th>'+esc(b.legacy)+'</th></tr></thead><tbody>'+GTAIntel.metrics.map(k=>'<tr><td>'+metricLabels[k]+'</td><td>'+metricfmt(k,a[k])+'</td><td>'+metricfmt(k,b[k])+'</td></tr>').join('')+'</tbody></table></div>';
+ $('#intel-cash').textContent='Disponível: '+cashfmt(S.companion.cash)+' · reserva: '+cashfmt(S.companion.reserve);
+ $('#intel-income').innerHTML='<p>'+sourceLink('https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/','Guia de dinheiro')+'</p>'+GTAIntel.rank(GTAIntel.vehicles,'sale').map(v=>'<div class="note">'+esc(v.legacy)+' · '+cashfmt(v.sale)+' · '+sourceLink(v.source,'Fonte')+'</div>').join('');
+ renderIntelBudget();
+}
+function renderIntelBudget(){
+ const val=id=>$('#'+id).value===''?null:Number($('#'+id).value),cost=val('intel-cost'),min=val('intel-min')??0,r=GTAIntel.budget(S.companion.cash,S.companion.reserve,cost,min);
+ const v=GTAIntel.vehicles.find(x=>x.id===$('#intel-buy').value),a=v?GTAIntel.access(v,intelContext().unlocks):null;
+ $('#intel-budget').innerHTML='<p><b>'+({unknown:'Informe saldo e custo',insufficient:'Saldo insuficiente','below-minimum':'Abaixo do saldo mínimo',ok:'Respeita o saldo mínimo'}[r.status])+'</b></p><p>Saldo após despesa: '+cashfmt(r.remaining)+' · total com reserva: '+cashfmt(r.total)+'</p>'+(a?'<p class="note">Registro: '+labels[a.registration]+'. A simulação não confirma acesso, vaga ou preço final.</p>':'');
+}
+const vehicleOpts=GTAIntel.vehicles.map(v=>'<option value="'+v.id+'">'+esc(v.legacy)+'</option>').join('');
+$('#intel-a').innerHTML=vehicleOpts;$('#intel-b').innerHTML=vehicleOpts;$('#intel-a').value=GTAIntel.vehicles[0].id;$('#intel-b').value=GTAIntel.vehicles[3].id;
+$('#intel-buy').innerHTML+=GTAIntel.vehicles.filter(v=>Number.isFinite(v.registration)).map(v=>'<option value="'+v.id+'">'+esc(v.legacy)+'</option>').join('');
+$('#intel-min').value=S.intel.minimum;
+['intel-metric','intel-wish-only','intel-a','intel-b'].forEach(id=>$('#'+id).addEventListener('input',renderIntel));
+$('#intel-buy').addEventListener('change',()=>{const v=GTAIntel.vehicles.find(x=>x.id===$('#intel-buy').value);$('#intel-cost').value=v?.registration??'';renderIntelBudget()});
+$('#intel-cost').addEventListener('input',()=>{$('#intel-buy').value='';renderIntelBudget()});
+$('#intel-min').addEventListener('change',()=>{S.intel.minimum=GTAIntel.state({...S.intel,minimum:Number($('#intel-min').value)}).minimum;persist();renderIntelBudget()});
+$('#v-progresso').addEventListener('change',e=>{const k=e.target.dataset.intelManual;if(!k||!['standard','advanced','yago','shayna'].includes(k))return;S.intel=GTAIntel.state({...S.intel,manual:{...S.intel.manual,[k]:e.target.value}});persist();renderIntel()});
+$('#intel-ranking').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=GTAIntel.vehicles.find(x=>x.id===(b.dataset.intelWish||b.dataset.intelAtlas||b.dataset.intelCost));if(!v)return;if(b.dataset.intelWish){const w=S.intel.wishlist;S.intel.wishlist=w.includes(v.id)?w.filter(x=>x!==v.id):[...w,v.id];persist();renderIntel()}else if(b.dataset.intelAtlas){$('#open-q').value=v.legacy;$('#open-kind').value='vehicle';location.hash='atlas';renderOpenMap()}else if(b.dataset.intelCost){$('#intel-buy').value=v.id;$('#intel-cost').value=v.registration;location.hash='economia';renderIntelBudget()}});
+
+const VIEWS=['inicio','missoes','progresso','mapa','atlas','carros','inteligencia','economia','relogios','explorar','fontes'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='mapa'){renderMap();renderGeo()}if(v==='inicio')renderJourney();if(v==='explorar')renderPlanner();if(v==='atlas')renderOpenMap()}
+  if(v==='mapa'){renderMap();renderGeo()}if(v==='inicio')renderJourney();if(v==='explorar')renderPlanner();if(v==='atlas')renderOpenMap();if(['progresso','inteligencia','economia'].includes(v))renderIntel()}
 addEventListener('hashchange',route);
 renderSetup();renderChaps();renderChapter();renderNow();renderCars();renderWatches();renderMap();renderGeo();renderPlanner();route();
 }

@@ -5,7 +5,7 @@ const { pathToFileURL } = require('node:url');
 const { resolve } = require('node:path');
 
 const target = process.argv[2] || pathToFileURL(resolve('index.html')).href;
-const tabs = ['inicio', 'missoes', 'mapa', 'atlas', 'carros', 'relogios', 'explorar', 'fontes'];
+const tabs = ['inicio', 'missoes', 'progresso', 'mapa', 'atlas', 'carros', 'inteligencia', 'economia', 'relogios', 'explorar', 'fontes'];
 const errors = [];
 
 (async () => {
@@ -51,6 +51,15 @@ if(await page.locator('#open-content').isVisible())errors.push('atlas vazou opt-
 await page.locator('#open-consent').click();
 await page.locator('#open-fav').check();
 if(await page.locator('#open-list [data-open-action="favorite"]').count()!==1)errors.push('persistência atlas');
+await page.evaluate(()=>location.hash='inteligencia');
+await page.locator('#intel-ranking [data-intel-wish]').first().click();
+await page.locator('#intel-wish-only').check();
+if(await page.locator('#intel-ranking [data-intel-wish]').count()!==1)errors.push('wishlist');
+await page.evaluate(()=>location.hash='economia');
+await page.locator('#intel-cost').fill('200');
+await page.locator('#intel-min').fill('900');
+await page.locator('#intel-min').blur();
+if(!(await page.locator('#intel-budget').innerText()).includes('Abaixo do saldo mínimo'))errors.push('simulação financeira');
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
 if (overflow) errors.push('rolagem horizontal na largura de celular');
 await browser.close();
