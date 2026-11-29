@@ -5,7 +5,7 @@ const { pathToFileURL } = require('node:url');
 const { resolve } = require('node:path');
 
 const target = process.argv[2] || pathToFileURL(resolve('index.html')).href;
-const tabs = ['missoes', 'mapa', 'carros', 'relogios', 'fontes'];
+const tabs = ['inicio', 'missoes', 'mapa', 'carros', 'relogios', 'explorar', 'fontes'];
 const errors = [];
 
 (async () => {
@@ -21,6 +21,21 @@ for (const t of tabs) {
   const visible = await page.locator(`#v-${t}`).isVisible();
   if (!visible) errors.push(`aba #v-${t} não ficou visível`);
 }
+await page.evaluate(()=>location.hash='mapa');
+await page.locator('#geo-list button[data-geo-action="favorites"]').first().click();
+await page.locator('#geo-fav').check();
+if(await page.locator('#geo-list [data-geo-action="favorites"]').count()!==1)errors.push('filtro favoritos');
+await page.reload();
+await page.locator('#geo-fav').check();
+if(await page.locator('#geo-list [data-geo-action="favorites"]').count()!==1)errors.push('persistência favoritos');
+await page.evaluate(()=>location.hash='explorar');
+await page.locator('#plan-origin').selectOption({index:1});
+if(await page.locator('#plan-results .nm').count()===0)errors.push('planejador sem resultados');
+await page.evaluate(()=>location.hash='inicio');
+await page.locator('#budget-cash').fill('1000');
+await page.locator('#budget-reserve').fill('500');
+await page.locator('#budget-form button').click();
+if(!(await page.locator('#budget-summary').innerText()).includes('1.500'))errors.push('patrimônio');
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
 if (overflow) errors.push('rolagem horizontal na largura de celular');
 await browser.close();

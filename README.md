@@ -16,7 +16,7 @@ Guia interativo de bolso para Grand Theft Auto VI, feito para usar no celular en
 
 ## Como usar
 
-É uma página única, sem build e sem dependências. Abra `index.html` no navegador ou publique com GitHub Pages.
+A distribuição é um HTML autocontido. Catálogo e domínio são módulos em src/; após editar, rode `node scripts/sync.cjs` para atualizar index.html. Abra `index.html` no navegador ou publique com GitHub Pages.
 
 O progresso fica salvo no `localStorage` do navegador. Quando a página roda como artifact no Claude, o progresso também é gravado no próprio artifact.
 
@@ -44,3 +44,11 @@ GTA VI e Leonida são marcas da Rockstar Games. Projeto de fã, sem afiliação.
 - Distinguir localização documentada, confirmação em gameplay e aproximação regional. Dados antigos permanecem como legado, não como pontos confirmados.
 - Próxima etapa: avaliar licença/API de cada provedor antes de ingestão em escala; deduplicar spawns, comparar divergências e revisar condições de acesso e missões perdíveis. Não há sincronização automática nesta versão.
 - Validação desta revisão: sintaxe JS e smoke test de inicialização com DOM simulado; ainda é necessário testar no navegador real, incluindo Safari móvel e o carregamento dos mapas externos.
+
+## Companion v1
+
+- Início: progresso, opcionais não marcadas, favoritos, visitas e saldos manuais.
+- Mapa: diagrama X/Y proporcional, filtros, favoritos e visitas; não é cartografia real.
+- Explorar: heurística de até cinco pontos por distância euclidiana; não representa ruas, ETA ou disponibilidade.
+- Estado novo em `gta6guia.companion`, preservando chaves anteriores. Sem backend ou integração ao save.
+- Catálogo versionado em `src/catalog.js`, domínio puro em `src/core.js`; `node --test tests/core.test.cjs` e `node scripts/sync.cjs --check`. Amostra limitada até esclarecer licença/API.

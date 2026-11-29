@@ -17,9 +17,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validar módulos e catálogo
+        run: |
+          node scripts/sync.cjs --check
+          node --test tests/core.test.cjs
       - name: Instalar Playwright + Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
       - name: Smoke test (index.html)
         run: node tests/smoke.cjs
+      - name: Preview autocontido (artefato, sem deploy)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: companion-preview-${{ github.event.pull_request.number }}
+          path: index.html
