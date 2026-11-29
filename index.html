@@ -136,7 +136,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
       <input type="search" id="mq" placeholder="Buscar local, carro, relógio, missão…" aria-label="Buscar no mapa">
     </div>
     <div class="row" id="mf"></div>
-    <div class="legend"><span style="--c:var(--gold)">Relógio</span><span style="--c:var(--pink)">Carro</span><span style="--c:var(--teal)">Local / missão</span><span style="--c:#999">Região aproximada</span></div>
+    <p class="note">Selecione um resultado para destacar sua região aproximada no esquema.</p>
     <div class="mapwrap" id="mapwrap">
       <svg id="map" viewBox="55 55 1542 2150" aria-label="Mapa estilizado de Leonida"></svg>
       <div class="zoom"><button id="zin" aria-label="Aproximar">+</button><button id="zout" aria-label="Afastar">−</button><button id="zre" aria-label="Recentralizar">⟲</button></div>
@@ -149,6 +149,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 
   <section id="v-carros" hidden>
     <h2>Carros especiais (Standout)</h2>
+    <p class="note">Dados locais anteriores à revisão: preços, requisitos e locais ainda precisam de validação por veículo.</p>
     <p class="note">Cada standout nasce sempre no mesmo lugar e reaparece depois de um tempo. Mire no veículo para ver nome, segurança e valor. Venda na oficina do Randy ou registre para guardar. Só dá pra registrar depois de “Moses” (cap. 2), e carros com “Clonador” só saem depois de liberar o clonador de chave no cap. 3.</p>
     <div class="row" style="margin:10px 0">
       <input type="search" id="cq" placeholder="Buscar carro, região ou carro real (ex.: Ferrari)…" aria-label="Buscar carro">
@@ -162,10 +163,11 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 
   <section id="v-relogios" hidden>
     <h2>Relógios de luxo</h2>
+    <p class="note">Dados locais anteriores à revisão: locais e condições ainda precisam de validação por item.</p>
     <div class="card">
       <b id="wprog"></b>
       <div class="bar" style="background:var(--line)"><i id="wbar" style="background:var(--gold)"></i></div>
-      <p class="note" style="margin:8px 0 0">O jogo tem 34 relógios (alguns guias contam 35). Com 10 você libera o cheat “Avançar o tempo” e com 20 o “Pausar a hora do dia”, os dois só depois do fim da história. Cheat ativo desliga troféus e save. Brilho dourado = relógio; ligue o Foco dentro das operações de gangue para destacar os valiosos. Nenhum guia publicou os 34 ainda.</p>
+      <p class="note" style="margin:8px 0 0">O jogo tem 34 relógios (alguns guias contam 35). Com 10 você libera o cheat “Avançar o tempo” e com 20 o “Pausar a hora do dia”, os dois só depois do fim da história. Cheat ativo desliga troféus e save. Brilho dourado = relógio; ligue o Foco dentro das operações de gangue para destacar os valiosos. Consulte o checklist externo para a lista atualizada.</p>
     </div>
     <div class="row" style="margin:10px 0">
       <input type="search" id="wq" placeholder="Buscar relógio, região ou marca real (ex.: Rolex)…" aria-label="Buscar relógio">
@@ -270,6 +272,14 @@ const TIP = {
  'Hit Kingpin Bowling':['','Tem o relógio Crowex Octane “Orca”.'],
  'Thrillbillies':['','Linha do Billy; continua disponível depois da história.'],
  'Bad Driver!':['ch','Poupe o Felipe (perfil).']
+};
+const MISSION_GUIDES={
+ "Daily Driver":"https://www.gtabase.com/pt/gta-6/missoes/carro-do-dia-a-dia",
+ "Hit Kingpin Bowling":"https://www.powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough/",
+ "Dubious Provenance":"https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/",
+ "Car Service":"https://www.gtabase.com/pt/gta-6/missoes/servico-de-carros",
+ "Get Your Wheels":"https://www.gtabase.com/gta-6/missions/get-your-wheels",
+ "Watch It":"https://www.powerpyx.com/gta-6-watch-it-walkthrough/"
 };
 const TAGS={pnr:['t-pnr','sem volta'],ch:['t-ch','escolha'],time:['t-time','tempo limitado'],heist:['t-heist','golpe']};
 
@@ -471,12 +481,12 @@ function renderChapter(){
     const hide=S.spoil&&!done&&(c.n>(nx?.c??5)||(!opt&&gi>nxIdx+2));
     const t=TIP[n];
     return `<li class="${nx&&nx.c===c.n&&nx.n===n?'next':''}"><label><input type="checkbox" data-k="${esc(k)}" ${done?'checked':''}>
-      <span>${opt?'':`<span class="num">${gi+1}.</span>`}${hide?'<span class="hiddenm">Missão oculta (sem spoiler)</span>':`<span class="n">${esc(n)}</span>${tagHtml(n)}${t&&t[1]?`<span class="tip">${esc(t[1])}</span>`:''}`}</span></label></li>`};
+      <span>${opt?'':`<span class="num">${gi+1}.</span>`}${hide?'<span class="hiddenm">Missão oculta (sem spoiler)</span>':`<span class="n">${esc(n)}</span>${tagHtml(n)}${t&&t[1]?`<span class="tip">${esc(t[1])}</span>`:''}`}</span></label>${!hide&&MISSION_GUIDES[n]?`<div class="note" style="padding-left:28px">${sourceLink(MISSION_GUIDES[n],"Guia desta missão (spoilers)")}</div>`:""}</li>`};
   $('#chapbody').innerHTML=`
    <div class="card"><h3>Capítulo ${c.n}: ${esc(c.t)}</h3>
-   <p class="note" style="margin:4px 0 0">Região principal: ${esc(c.where)}${c.pnr?` · Ponto sem volta: <b>${esc(c.pnr)}</b>`:''}</p></div>
-   <div class="dd"><div class="card do"><h3>Faça</h3><ul>${c.doo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-   <div class="card dont"><h3>Evite</h3><ul>${c.dont.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+   <p class="note" style="margin:4px 0 0">Região principal: ${esc(c.where)}${c.pnr&&!S.spoil?` · Ponto sem volta: <b>${esc(c.pnr)}</b>`:''}</p></div>
+   ${S.spoil?'<details><summary>Dicas do capítulo (podem conter spoilers)</summary>':""}<div class="dd"><div class="card do"><h3>Faça</h3><ul>${c.doo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <div class="card dont"><h3>Evite</h3><ul>${c.dont.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>${S.spoil?"</details>":""}
    <div class="card"><h3>Missões principais</h3><ul class="ms">${c.m.map((n,i)=>li(n,i,false)).join('')}</ul></div>
    ${c.opt.length?`<div class="card"><h3>Opcionais</h3><ul class="ms">${c.opt.map((n,i)=>li(n,i,true)).join('')}</ul></div>`:''}`;
 }
@@ -490,7 +500,7 @@ function renderNow(){
    <div class="meter">Carros no guia ${dc}/${C.length}<div class="bar"><i style="width:${pct(dc,C.length)}%"></i></div></div></div>
    <button class="link" id="reconf">Ajustar onde estou</button>`;
   $('#now').hidden=!S.setup;
-  $('#wprog').textContent=`${dw} de 34 relógios${dw>=20?' · os dois cheats liberados':dw>=10?' · “Avançar o tempo” liberado · faltam '+(20-dw)+' para o próximo':' · faltam '+(10-dw)+' para o 1º cheat'}`;
+  $('#wprog').textContent=`${dw} de 34 relógios${dw>=20?' · meta de ambos os cheats atingida (liberação após a história)':dw>=10?' · meta de “Avançar o tempo” atingida · faltam '+(20-dw)+' para o próximo':' · faltam '+(10-dw)+' para o 1º cheat'}`;
   $('#wbar').style.width=pct(dw,34)+'%';
   $('#spoil').setAttribute('aria-pressed',S.spoil);
 }
