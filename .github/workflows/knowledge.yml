@@ -1,0 +1,82 @@
+name: Knowledge review
+on:
+  schedule:
+    - cron: '17 9 * * 1,4'
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Optional pinned upstream SHA
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: knowledge-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Inspect upstream and generate report
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          if [ -n "$REVISION" ]; then
+            node scripts/knowledge-review.cjs "$REVISION" --apply
+          else
+            node scripts/knowledge-review.cjs --apply
+          fi
+      - name: Validate candidate
+        run: node --test tests/*.test.cjs
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f .knowledge-review/knowledge-review.md ]; then cat .knowledge-review/knowledge-review.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Prepare review patch
+        run: git diff -- data/open-map-*.js > .knowledge-review/candidate.patch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: knowledge-review
+          path: .knowledge-review/
+          include-hidden-files: true
+  propose:
+    needs: review
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: knowledge-review
+          path: review
+      - name: Open draft for reviewed candidate
+        env:
+          GH_TOKEN: ${{ secrets.KNOWLEDGE_PR_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -s review/candidate.patch ]; then echo "No safe changes to propose"; exit 0; fi
+          git apply --check review/candidate.patch
+          git apply review/candidate.patch
+          git diff --check
+          node --test tests/*.test.cjs
+          branch="knowledge/atlas-$GITHUB_RUN_ID"
+          git config user.name "leonida-knowledge[bot]"
+          git config user.email "leonida-knowledge[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data/open-map-*.js
+          git commit -m "data: propose upstream Atlas refresh"
+          gh auth setup-git
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --draft --title "data: Atlas knowledge review" --body "Candidate from Knowledge review run $GITHUB_RUN_ID. Review report and IDs, run CI before merge. No automatic merge."

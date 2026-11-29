@@ -1,4 +1,6 @@
 const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+require('../data/open-map-meta.js');for(let i=0;i<8;i++)require('../data/open-map-'+i+'.js');
+const atlasRows=globalThis.OpenMapSnapshot.rows,vehicleCount=atlasRows.filter(r=>r[1]==='vehicle').length;
 const root=path.resolve('dist'),mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp'};
 const target=process.argv[2],server=target?null:http.createServer((req,res)=>{try{const u=new URL(req.url,'http://localhost'),relative=decodeURIComponent(u.pathname).replace(/^\/+/,'');let f=path.resolve(root,relative||'index.html');if(!f.startsWith(root+path.sep)&&f!==root)throw Error('path');if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res)}catch{res.statusCode=404;res.end('Not found')}});
 (async()=>{
@@ -29,7 +31,7 @@ const target=process.argv[2],server=target?null:http.createServer((req,res)=>{tr
   await page.waitForFunction(()=>Array.from(document.querySelectorAll('img.leaflet-tile-loaded')).some(img=>img.complete&&img.naturalWidth>0));
   await page.getByRole('button',{name:'Garage Hunt'}).click();
   await page.getByRole('heading',{name:'Resultados'}).waitFor();
-  assert.ok((await page.locator('.filters').innerText()).includes('455 pontos'));
+  assert.ok((await page.locator('.filters').innerText()).includes(vehicleCount.toLocaleString('pt-BR')+' pontos'));
   assert.ok(tiles.some(u=>tilePattern.test(u)), 'native tile contract');
   await page.locator('.atlas-result').first().getByRole('button',{name:'☆',exact:true}).click();
   await page.locator('.atlas-result').first().getByRole('button',{name:'Origem',exact:true}).click();
@@ -53,7 +55,7 @@ const target=process.argv[2],server=target?null:http.createServer((req,res)=>{tr
    await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
    await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
    await ctx.setOffline(true);await page.reload();await page.getByRole('heading',{name:'Central de comando'}).waitFor();
-   await go('atlas');await page.getByRole('button',{name:'Mostrar Atlas com possíveis spoilers'}).click();await page.getByRole('heading',{name:'Resultados'}).waitFor();assert.ok((await page.locator('.filters').innerText()).includes('6.806 pontos'));
+   await go('atlas');await page.getByRole('button',{name:'Mostrar Atlas com possíveis spoilers'}).click();await page.getByRole('heading',{name:'Resultados'}).waitFor();assert.ok((await page.locator('.filters').innerText()).includes(atlasRows.length.toLocaleString('pt-BR')+' pontos'));
    await ctx.setOffline(false);
   }
   assert.deepEqual(errors,[]);await ctx.close();console.log('OK: v2 migration, responsive shell, native map, filters, route, favorites, budget, backup and offline.');
