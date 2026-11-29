@@ -19,8 +19,7 @@ jobs:
           node-version: 22
       - name: Dependências
         run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
-          if [ -f package-lock.json ]; then node -e "console.log('LEONIDA_LOCK_JSON='+JSON.stringify(require('./package-lock.json')))"; fi
+          npm ci
           npm audit --audit-level=high
       - name: Validar catálogo, regras e TypeScript
         run: |
