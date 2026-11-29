@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -40,9 +41,31 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: dist
+      - name: Aguardar disponibilidade do artefato Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for delay in 0 2 4 8 16 30; do
+            sleep "$delay"
+            if result=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false) | [.name, .id] | @tsv'); then
+              matches=$(printf "%s\n" "$result" | awk -F "\t" -v name="$PAGES_ARTIFACT" '$1 == name {print $2}')
+              if [ -n "$matches" ] && [ "$(printf "%s\n" "$matches" | wc -l)" -eq 1 ]; then
+                echo "Artefato Pages disponível: $matches"
+                exit 0
+              fi
+            fi
+            echo "Artefato ainda indisponível na API; tentando novamente."
+          done
+          echo "::error::Artefato github-pages não disponível após tentativas. Reexecute o job de deploy."
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
 
   verify:
     needs: deploy
