@@ -101,13 +101,15 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
   <div class="now setup" id="setup" hidden></div>
 </header>
 <nav class="tabs" aria-label="Seções">
+<a href="#inicio" data-v="inicio">Início</a>
   <a href="#missoes" data-v="missoes">Missões</a>
   <a href="#mapa" data-v="mapa">Mapa</a>
   <a href="#carros" data-v="carros">Carros</a>
   <a href="#relogios" data-v="relogios">Relógios</a>
-  <a href="#fontes" data-v="fontes">Fontes</a>
+  <a href="#explorar" data-v="explorar">Explorar</a><a href="#fontes" data-v="fontes">Fontes</a>
 </nav>
 <main>
+<section id="v-inicio" hidden><h2>Sua jornada</h2><div id="journey"></div><div class="card"><h3>Patrimônio</h3><p class="note">Controle manual, sem conexão ao save.</p><form id="budget-form"><label for="budget-cash">Dinheiro disponível ($)</label><input id="budget-cash" type="number" min="0" step="0.01"><label for="budget-reserve">Reserva ($)</label><input id="budget-reserve" type="number" min="0" step="0.01"><button type="submit" class="go">Salvar patrimônio</button></form><p id="budget-summary" class="note"></p></div></section>
   <section id="v-missoes">
     <div class="row" style="justify-content:space-between">
       <h2>Missões</h2>
@@ -130,7 +132,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
   <section id="v-mapa" hidden>
     <h2>Mapa de Leonida</h2>
     <div class="card"><h3>Mapas do jogo</h3><p class="note">Abra a cartografia interativa da comunidade para conferir o ponto no cenário. Os mapas externos podem mostrar spoilers e exigem internet.</p><div id="map-sources"></div></div>
-    <div class="card"><h3>Coordenadas publicadas</h3><p class="note">Amostra curada de pontos do GTA6 Atlas. X/Y pertencem ao jogo, não ao desenho abaixo. Não implicam disponibilidade no seu capítulo.</p><div class="row"><input type="search" id="geo-q" placeholder="Buscar ponto ou região" aria-label="Buscar coordenadas"><select id="geo-kind" aria-label="Categoria"><option value="">Todas</option><option value="car">Veículos</option><option value="shop">Oficinas</option><option value="home">Propriedades</option></select></div><p class="note" id="geo-count"></p><ul class="list" id="geo-list"></ul></div>
+    <div class="card"><h3>Coordenadas publicadas</h3><p class="note">Amostra curada de pontos do GTA6 Atlas. X/Y pertencem ao jogo, não ao desenho abaixo. Não implicam disponibilidade no seu capítulo.</p><div class="row"><input type="search" id="geo-q" placeholder="Buscar ponto ou região" aria-label="Buscar coordenadas"><select id="geo-kind" aria-label="Categoria"><option value="">Todas</option><option value="car">Veículos</option><option value="shop">Oficinas</option><option value="home">Propriedades</option></select></div><div class="row"><select id="geo-region" aria-label="Região"><option value="">Todas as regiões</option></select><label><input type="checkbox" id="geo-fav"> Favoritos</label><label><input type="checkbox" id="geo-unvisited"> Não visitados</label></div><p class="note" id="geo-count"></p><p class="note">Diagrama X/Y proporcional, sem cartografia. Selecione um ponto na lista para destacá-lo.</p><svg id="geo-plot" viewBox="0 0 320 320" role="img" aria-label="Diagrama de coordenadas publicadas" style="display:block;width:100%;max-height:420px;background:var(--sea);border-radius:12px"></svg><ul class="list" id="geo-list"></ul></div>
     <h3>Referência regional (esquemática)</h3>
     <div class="row" style="margin:10px 0">
       <input type="search" id="mq" placeholder="Buscar local, carro, relógio, missão…" aria-label="Buscar no mapa">
@@ -176,12 +178,373 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
     <p class="note">Crowex parodia a Rolex e a B&G Ark Royal, o Royal Oak da Audemars Piguet. A inspiração da Novak Laurent como marca ainda não foi confirmada.</p>
     <ul class="list" id="wlist"></ul>
   </section>
-  <section id="v-fontes" hidden><h2>Fontes e confiança</h2><p class="note">Referências consultadas em 28/11/2026. A base local anterior ainda não foi validada item a item. Nenhum mapa externo é oficial da Rockstar.</p><div id="source-list"></div><div class="card"><h3>Como interpretar</h3><p>Coordenada publicada = valor informado por uma fonte comunitária; não é uma confirmação em gameplay. Referência regional = posição aproximada. Os números de pontos diferem entre provedores e não representam o total definitivo do jogo. Guias externos podem conter spoilers.</p></div></section>
+  <section id="v-explorar" hidden><h2>Planejar exploração</h2><div class="card"><p class="note">Até cinco pontos não visitados. Ordem por distância em linha reta nas unidades X/Y da fonte, não por ruas ou tempo de viagem. Acesso não confirmado.</p><label for="plan-origin">Origem conhecida</label><select id="plan-origin"></select><label for="plan-kind">Objetivo</label><select id="plan-kind"><option value="">Todos</option><option value="car">Veículos</option><option value="shop">Oficinas</option><option value="home">Propriedades</option></select><label><input type="checkbox" id="plan-fav"> Apenas favoritos</label><ul class="list" id="plan-results"></ul></div></section><section id="v-fontes" hidden><h2>Fontes e confiança</h2><p class="note">Referências consultadas em 28/11/2026. A base local anterior ainda não foi validada item a item. Nenhum mapa externo é oficial da Rockstar.</p><div id="source-list"></div><div class="card"><h3>Como interpretar</h3><p>Coordenada publicada = valor informado por uma fonte comunitária; não é uma confirmação em gameplay. Referência regional = posição aproximada. Os números de pontos diferem entre provedores e não representam o total definitivo do jogo. Guias externos podem conter spoilers.</p></div></section>
   <p class="note">Catálogo local legado e referências comunitárias; consulte a aba Fontes para verificar a procedência.</p>
 </main>
 <div class="save" id="saved">Salvo</div>
 
 <script type="application/json" id="state" data-own="1">{"m":{},"w":{},"c":{},"spoil":true,"setup":false,"pct":null,"ts":0}</script>
+<!-- BEGIN GENERATED CATALOG -->
+<script data-own="1">
+(function(root){
+const data={
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "gtabase-map",
+      "name": "GTABase · mapa em português",
+      "url": "https://www.gtabase.com/pt/gta-6/mapa/",
+      "note": "Mapa interativo e filtros; acesso textual verificado."
+    },
+    {
+      "id": "atlas",
+      "name": "GTA6 Atlas",
+      "url": "https://gta6atlas.top/",
+      "note": "3.192 pontos declarados; coordenadas X/Y. Dataset de 21/11/2026."
+    },
+    {
+      "id": "ggflex",
+      "name": "GGFLEX · Leonida",
+      "url": "https://ggflex.com/en/gta-6/map",
+      "note": "2.532 pontos declarados, snapshot IGN/MapGenie de 21/11/2026. Não verificados em gameplay pelo GGFLEX."
+    },
+    {
+      "id": "mapgenie",
+      "name": "MapGenie",
+      "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida",
+      "note": "Referência externa; acesso automatizado indisponível nesta revisão."
+    },
+    {
+      "id": "gtabase-missions",
+      "name": "GTABase · missões",
+      "url": "https://www.gtabase.com/gta-6/missions/",
+      "note": "Lista e guias de missões."
+    },
+    {
+      "id": "powerpyx",
+      "name": "PowerPyx · walkthrough",
+      "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/",
+      "note": "Passo a passo, tarefas opcionais e conteúdo perdível."
+    },
+    {
+      "id": "collectibles",
+      "name": "PowerPyx · colecionáveis",
+      "url": "https://www.powerpyx.com/gta-6-collectible-guide-progress-database/",
+      "note": "Checklist por categoria, inclusive relógios."
+    },
+    {
+      "id": "completion",
+      "name": "PowerPyx · checklist 100%",
+      "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/",
+      "note": "Critérios de conclusão e atividades."
+    },
+    {
+      "id": "standout",
+      "name": "GTABase · veículos icônicos",
+      "url": "https://www.gtabase.com/pt/gta-6/mapa/?feature=standout-vehicle",
+      "note": "259 pontos declarados na consulta; não equivale ao número de modelos únicos."
+    },
+    {
+      "id": "requests",
+      "name": "GTABase · pedidos de veículos",
+      "url": "https://www.gtabase.com/pt/gta-6/mapa/?feature=vehicle-request",
+      "note": "Mapa filtrado de solicitações."
+    }
+  ],
+  "locations": [
+    {
+      "name": "Pegassi Gold Rope Infernus",
+      "area": "Ambrosia",
+      "x": -2738.2,
+      "y": 4554.9,
+      "kind": "car",
+      "url": "https://gta6atlas.top/locations/standout-vehicles",
+      "id": "car:pegassi-gold-rope-infernus",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": null
+    },
+    {
+      "name": "Bravado Devil’s Rope Gauntlet",
+      "area": "Ambrosia",
+      "x": -2771.3,
+      "y": 4077.2,
+      "kind": "car",
+      "url": "https://gta6atlas.top/locations/standout-vehicles",
+      "id": "car:bravado-devil-s-rope-gauntlet",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": null
+    },
+    {
+      "name": "Granforma Tsunami Zorrusso",
+      "area": "Vice City",
+      "x": -1047,
+      "y": -2675.3,
+      "kind": "car",
+      "url": "https://gta6atlas.top/locations/standout-vehicles",
+      "id": "car:granforma-tsunami-zorrusso",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": null
+    },
+    {
+      "name": "Pegassi Gold Rush Tempesta",
+      "area": "Vice City",
+      "x": 1976,
+      "y": 564,
+      "kind": "car",
+      "url": "https://gta6atlas.top/locations/standout-vehicles",
+      "id": "car:pegassi-gold-rush-tempesta",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": null
+    },
+    {
+      "name": "Pegassi Valiant Tempesta",
+      "area": "Vice City",
+      "x": 1834,
+      "y": 1481.9,
+      "kind": "car",
+      "url": "https://gta6atlas.top/locations/standout-vehicles",
+      "id": "car:pegassi-valiant-tempesta",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": null
+    },
+    {
+      "name": "BF Blood Moon Bandito",
+      "area": "Grassrivers",
+      "x": -3150.4,
+      "y": -3515.5,
+      "kind": "car",
+      "url": "https://gta6atlas.top/locations/standout-vehicles",
+      "id": "car:bf-blood-moon-bandito",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": null
+    },
+    {
+      "name": "Western Magma Cliffhanger",
+      "area": "Grassrivers",
+      "x": -5002.5,
+      "y": -2923.6,
+      "kind": "car",
+      "url": "https://gta6atlas.top/locations/standout-vehicles",
+      "id": "car:western-magma-cliffhanger",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": null
+    },
+    {
+      "name": "Walter Ghost Cruiser",
+      "area": "Port Gellhorn",
+      "x": -6299,
+      "y": 3108.2,
+      "kind": "car",
+      "url": "https://gta6atlas.top/locations/standout-vehicles",
+      "id": "car:walter-ghost-cruiser",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": null
+    },
+    {
+      "name": "Dirt Merchants",
+      "area": "Port Gellhorn",
+      "x": -6405,
+      "y": 2790,
+      "kind": "shop",
+      "url": "https://gta6atlas.top/locations/mod-shops",
+      "id": "shop:dirt-merchants",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": null
+    },
+    {
+      "name": "Wasteland Off-Road",
+      "area": "Port Gellhorn",
+      "x": -6303,
+      "y": 4228,
+      "kind": "shop",
+      "url": "https://gta6atlas.top/locations/mod-shops",
+      "id": "shop:wasteland-off-road",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": null
+    },
+    {
+      "name": "Watkins Auto Parts",
+      "area": "Port Gellhorn",
+      "x": -6445,
+      "y": 3278,
+      "kind": "shop",
+      "url": "https://gta6atlas.top/locations/mod-shops",
+      "id": "shop:watkins-auto-parts",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": null
+    },
+    {
+      "name": "Whisler Motorsport",
+      "area": "Port Gellhorn",
+      "x": -6436.3,
+      "y": 2595.6,
+      "kind": "shop",
+      "url": "https://gta6atlas.top/locations/mod-shops",
+      "id": "shop:whisler-motorsport",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": null
+    },
+    {
+      "name": "Rideout Customs",
+      "area": "Vice City",
+      "x": -867.4,
+      "y": 962.7,
+      "kind": "shop",
+      "url": "https://gta6atlas.top/locations/mod-shops",
+      "id": "shop:rideout-customs",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": null
+    },
+    {
+      "name": "Two Wheel Fury Motorsport",
+      "area": "Vice City",
+      "x": -2064.1,
+      "y": -2109.7,
+      "kind": "shop",
+      "url": "https://gta6atlas.top/locations/mod-shops",
+      "id": "shop:two-wheel-fury-motorsport",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": null
+    },
+    {
+      "name": "Starlet Motel",
+      "area": "Port Gellhorn",
+      "x": -5354.7,
+      "y": 3461.9,
+      "kind": "home",
+      "chapter": 2,
+      "url": "https://gta6atlas.top/locations/safehouses",
+      "id": "home:starlet-motel",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": 2
+    },
+    {
+      "name": "Jason's Safehouse",
+      "area": "Leonida Keys",
+      "x": -2353.5,
+      "y": -5532.3,
+      "kind": "home",
+      "chapter": 1,
+      "url": "https://gta6atlas.top/locations/safehouses",
+      "id": "home:jason-s-safehouse",
+      "sourceId": "atlas",
+      "snapshot": "2026-11-21",
+      "coordinateSystem": "gtamap-community-xy",
+      "confidence": "published",
+      "availability": "unknown",
+      "spoilerFloor": 1
+    }
+  ]
+};
+if(typeof module==='object'&&module.exports)module.exports=data;else root.GTAData=data;
+})(globalThis);
+</script>
+<!-- END GENERATED CATALOG -->
+<!-- BEGIN GENERATED CORE -->
+<script data-own="1">
+(function(root){
+'use strict';
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function validate(data){
+ if(data.schemaVersion!==1||!Array.isArray(data.sources)||!Array.isArray(data.locations))throw Error('Invalid catalog');
+ const ids=new Set(),sources=new Set(data.sources.map(s=>s.id));
+ for(const p of data.locations){
+  if(!p.id||ids.has(p.id)||!p.name||!p.area||!['car','shop','home'].includes(p.kind)||!Number.isFinite(p.x)||!Number.isFinite(p.y)||!sources.has(p.sourceId)||p.coordinateSystem!=='gtamap-community-xy'||!/^https:\/\//.test(p.url)||!p.snapshot||p.availability!=='unknown')throw Error('Invalid point '+p.id);
+  ids.add(p.id);
+ }
+ return data;
+}
+function state(s){
+ const x=s&&typeof s==='object'?s:{};
+ const clean=a=>Array.isArray(a)?[...new Set(a.filter(v=>typeof v==='string'))]:[];
+ return {version:1,favorites:clean(x.favorites),visited:clean(x.visited),origin:typeof x.origin==='string'?x.origin:'',cash:Number.isFinite(x.cash)&&x.cash>=0?x.cash:null,reserve:Number.isFinite(x.reserve)&&x.reserve>=0?x.reserve:null};
+}
+function filter(points,opt={}){
+ const {query='',kind='',region='',chapter=1,spoiler=true,favorites=[],visited=[],onlyFavorites=false,hideVisited=false}=opt;
+ return points.filter(p=>(!kind||p.kind===kind)&&(!region||p.area===region)&&norm(p.name+' '+p.area).includes(norm(query))&&(!spoiler||(p.spoilerFloor===null&&p.kind!=='home')||(Number.isInteger(p.spoilerFloor)&&p.spoilerFloor<=chapter))&&(!onlyFavorites||favorites.includes(p.id))&&(!hideVisited||!visited.includes(p.id)));
+}
+function distance(a,b){if(a.coordinateSystem!==b.coordinateSystem)throw Error('Incompatible coordinates');return Math.hypot(a.x-b.x,a.y-b.y)}
+function plan(origin,points,limit=5){
+ if(!origin||!Number.isInteger(limit)||limit<1)return [];
+ const remaining=points.filter(p=>p.id!==origin.id&&p.coordinateSystem===origin.coordinateSystem).slice(),out=[];
+ let current=origin;
+ while(remaining.length&&out.length<limit){
+  remaining.sort((a,b)=>distance(current,a)-distance(current,b)||a.id.localeCompare(b.id));
+  const next=remaining.shift();out.push({point:next,distance:distance(current,next)});current=next;
+ }
+ return out;
+}
+function campaign(chapters,done){
+ const all=chapters.flatMap(c=>c.m.map(n=>({c:c.n,n})));
+ const next=all.find(m=>!done[m.c+':'+m.n])||null;
+ const chapter=next?.c??chapters.at(-1)?.n??1;
+ return {completed:all.filter(m=>done[m.c+':'+m.n]).length,total:all.length,next,chapter,optional:(chapters.find(c=>c.n===chapter)?.opt||[]).filter(n=>!done[chapter+':'+n]),finished:!next};
+}
+const api={validate,state,filter,distance,plan,campaign};
+if(typeof module==='object'&&module.exports)module.exports=api;else root.GTACore=api;
+})(globalThis);
+</script>
+<!-- END GENERATED CORE -->
 <script data-own="1">
 {
 const TPL = document.documentElement.cloneNode(true);
@@ -444,7 +807,7 @@ W.forEach(w=>w.insp=inspWatch(w.name));C.forEach(c=>c.insp=inspCar(c.name));
 let S;
 try{S=JSON.parse($('#state').textContent)}catch(e){S={m:{},w:{},c:{},spoil:true,ts:0}}
 try{const loc=JSON.parse(localStorage.getItem('gta6guia')||'null');if(loc&&loc.ts>S.ts)S=loc}catch(e){}
-S.m=S.m||{};S.w=S.w||{};S.c=S.c||{};
+S.m=S.m||{};S.w=S.w||{};S.c=S.c||{};S.companion=GTACore.state(S.companion);
 let art=null;
 if(window.claude&&claude.use)claude.use('artifact').then(a=>{art=a}).catch(()=>{});
 let pubT=null;
@@ -502,7 +865,7 @@ function renderNow(){
   $('#now').hidden=!S.setup;
   $('#wprog').textContent=`${dw} de 34 relógios${dw>=20?' · meta de ambos os cheats atingida (liberação após a história)':dw>=10?' · meta de “Avançar o tempo” atingida · faltam '+(20-dw)+' para o próximo':' · faltam '+(10-dw)+' para o 1º cheat'}`;
   $('#wbar').style.width=pct(dw,34)+'%';
-  $('#spoil').setAttribute('aria-pressed',S.spoil);
+  $('#spoil').setAttribute('aria-pressed',S.spoil);renderJourney();
 }
 $('#chaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curCh=+b.dataset.c;renderChaps();renderChapter()});
 $('#chapbody').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;
@@ -653,7 +1016,7 @@ function applySetup(){
   CH.forEach(c=>c.m.forEach((n,i)=>{if(sc===9||c.n<sc||(c.n===sc&&i<=last))S.m[mk(c.n,n)]=1}));
   const p=parseFloat(String($('#spct').value).replace(',','.'));S.pct=isNaN(p)?null:Math.min(100,Math.max(0,p));
   S.setup=true;curCh=(nextMain()||{c:5}).c;persist();
-  renderSetup();renderChaps();renderChapter();renderNow();location.hash='missoes';
+  renderSetup();renderChaps();renderChapter();renderNow();location.hash='inicio';
 }
 $('#setup').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.sc!==undefined){const p=$('#spct').value;sc=+b.dataset.sc;if(sc===0){sc=1;renderSetup();$('#spct').value=p;$('#slast').value='-1';return}renderSetup();$('#spct').value=p;return}
@@ -664,56 +1027,56 @@ $('#now').addEventListener('click',e=>{if(e.target.id==='reconf'){S.setup=false;
 
 /* ---------- ROTAS ---------- */
 /* ---------- REFERÊNCIAS EXTERNAS E COORDENADAS PUBLICADAS ---------- */
-const SOURCES=[
- {id:'gtabase-map',name:'GTABase · mapa em português',url:'https://www.gtabase.com/pt/gta-6/mapa/',note:'Mapa interativo e filtros; acesso textual verificado.'},
- {id:'atlas',name:'GTA6 Atlas',url:'https://gta6atlas.top/',note:'3.192 pontos declarados; coordenadas X/Y. Dataset de 21/11/2026.'},
- {id:'ggflex',name:'GGFLEX · Leonida',url:'https://ggflex.com/en/gta-6/map',note:'2.532 pontos declarados, snapshot IGN/MapGenie de 21/11/2026. Não verificados em gameplay pelo GGFLEX.'},
- {id:'mapgenie',name:'MapGenie',url:'https://mapgenie.io/grand-theft-auto-6/maps/leonida',note:'Referência externa; acesso automatizado indisponível nesta revisão.'},
- {id:'gtabase-missions',name:'GTABase · missões',url:'https://www.gtabase.com/gta-6/missions/',note:'Lista e guias de missões.'},
- {id:'powerpyx',name:'PowerPyx · walkthrough',url:'https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/',note:'Passo a passo, tarefas opcionais e conteúdo perdível.'},
- {id:'collectibles',name:'PowerPyx · colecionáveis',url:'https://www.powerpyx.com/gta-6-collectible-guide-progress-database/',note:'Checklist por categoria, inclusive relógios.'},
- {id:'completion',name:'PowerPyx · checklist 100%',url:'https://www.powerpyx.com/gta-6-100-completion-checklist-guide/',note:'Critérios de conclusão e atividades.'},
- {id:'standout',name:'GTABase · veículos icônicos',url:'https://www.gtabase.com/pt/gta-6/mapa/?feature=standout-vehicle',note:'259 pontos declarados na consulta; não equivale ao número de modelos únicos.'},
- {id:'requests',name:'GTABase · pedidos de veículos',url:'https://www.gtabase.com/pt/gta-6/mapa/?feature=vehicle-request',note:'Mapa filtrado de solicitações.'}
-];
-const LAYERS={car:'https://gta6atlas.top/locations/standout-vehicles',shop:'https://gta6atlas.top/locations/mod-shops',home:'https://gta6atlas.top/locations/safehouses'};
-const GEO=[
- ['Pegassi Gold Rope Infernus','Ambrosia',-2738.2,4554.9,'car'],
- ['Bravado Devil’s Rope Gauntlet','Ambrosia',-2771.3,4077.2,'car'],
- ['Granforma Tsunami Zorrusso','Vice City',-1047,-2675.3,'car'],
- ['Pegassi Gold Rush Tempesta','Vice City',1976,564,'car'],
- ['Pegassi Valiant Tempesta','Vice City',1834,1481.9,'car'],
- ['BF Blood Moon Bandito','Grassrivers',-3150.4,-3515.5,'car'],
- ['Western Magma Cliffhanger','Grassrivers',-5002.5,-2923.6,'car'],
- ['Walter Ghost Cruiser','Port Gellhorn',-6299,3108.2,'car'],
- ['Dirt Merchants','Port Gellhorn',-6405,2790,'shop'],
- ['Wasteland Off-Road','Port Gellhorn',-6303,4228,'shop'],
- ['Watkins Auto Parts','Port Gellhorn',-6445,3278,'shop'],
- ['Whisler Motorsport','Port Gellhorn',-6436.3,2595.6,'shop'],
- ['Rideout Customs','Vice City',-867.4,962.7,'shop'],
- ['Two Wheel Fury Motorsport','Vice City',-2064.1,-2109.7,'shop'],
- ['Starlet Motel','Port Gellhorn',-5354.7,3461.9,'home',2],
- ["Jason's Safehouse",'Leonida Keys',-2353.5,-5532.3,'home',1]
-].map(([name,area,x,y,kind,chapter])=>({name,area,x,y,kind,chapter,url:LAYERS[kind]}));
+const {sources:SOURCES,locations:GEO}=GTACore.validate(GTAData);
 function sourceLink(url,label){return '<a style="color:var(--teal)" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>'}
 function sourceRows(ids){return SOURCES.filter(s=>!ids||ids.includes(s.id)).map(s=>'<div style="margin:8px 0">'+sourceLink(s.url,s.name)+'<div class="note">'+esc(s.note)+'</div></div>').join('')}
-function renderGeo(){
- const q=norm($('#geo-q').value),k=$('#geo-kind').value,chapter=nextMain()?.c??5;
- const rows=GEO.filter(g=>(!k||g.kind===k)&&norm(g.name+' '+g.area).includes(q)&&(!S.spoil||!g.chapter||g.chapter<=chapter));
- $('#geo-count').textContent=rows.length+' pontos nesta amostra';
- $('#geo-list').innerHTML=rows.map(g=>'<li><div class="info"><div class="nm">'+esc(g.name)+'</div><div class="sub">'+esc(g.area)+' · X '+g.x+' / Y '+g.y+'</div><div class="note">GTA6 Atlas · 21/11/2026 · coordenada publicada</div>'+sourceLink(g.url,'Abrir mapa da categoria')+'</div></li>').join('')||'<li class="note">Nada encontrado.</li>';
+let selectedGeo=null;
+const categories={car:'Veículo',shop:'Oficina / serviço',home:'Propriedade'};
+function eligiblePoints(extra={}){
+ return GTACore.filter(GEO,{chapter:nextMain()?.c??5,spoiler:S.spoil,favorites:S.companion.favorites,visited:S.companion.visited,...extra});
 }
+function renderJourney(){
+ const p=GTACore.campaign(CH,S.m),s=S.companion;
+ $('#journey').innerHTML='<div class="card"><h3>'+(!S.setup?'Configure seu progresso':p.finished?'História concluída':'Capítulo '+p.chapter)+'</h3><p>'+(!S.setup?'Use o formulário acima para indicar onde está no jogo.':p.next?'Próxima missão no catálogo: '+esc(p.next.n):'Explore o catálogo sem restrição de capítulo.')+'</p><p class="note">'+p.completed+' de '+p.total+' missões no catálogo legado · '+C.filter(c=>S.c[c.id]).length+' carros marcados · '+W.filter(w=>S.w[w.id]).length+' relógios marcados</p><a href="#missoes">Abrir missões</a></div><div class="card"><h3>Antes de avançar</h3><p>'+(!S.setup?'Defina seu progresso primeiro.':p.finished?'Revise colecionáveis e atividades.':p.optional.length+' tarefas opcionais não marcadas no capítulo atual. A disponibilidade não foi auditada.')+'</p><a href="#missoes">Revisar tarefas</a></div><div class="card"><h3>Exploração</h3><p>'+s.favorites.length+' favoritos · '+s.visited.length+' pontos visitados</p><a href="#explorar">Planejar próximos pontos</a> · <a href="#mapa">Mapa</a> · <a href="#carros">Garagem</a></div>';
+ $('#budget-cash').value=s.cash??'';$('#budget-reserve').value=s.reserve??'';
+ $('#budget-summary').textContent=s.cash===null||s.reserve===null?'Preencha os saldos para acompanhar o total.':'Total informado: $'+(s.cash+s.reserve).toLocaleString('pt-BR',{maximumFractionDigits:2});
+}
+$('#budget-form').addEventListener('submit',e=>{e.preventDefault();const num=id=>{const v=$('#'+id).value;return v===''?null:Number(v)};S.companion=GTACore.state({...S.companion,cash:num('budget-cash'),reserve:num('budget-reserve')});persist();renderJourney()});
+function renderPlot(rows){
+ const minX=Math.min(...GEO.map(p=>p.x)),maxX=Math.max(...GEO.map(p=>p.x)),minY=Math.min(...GEO.map(p=>p.y)),maxY=Math.max(...GEO.map(p=>p.y)),scale=270/Math.max(maxX-minX,maxY-minY);
+ const x=p=>160+(p.x-(minX+maxX)/2)*scale,y=p=>160-(p.y-(minY+maxY)/2)*scale;
+ $('#geo-plot').innerHTML='<g stroke="currentColor" opacity=".13">'+[40,100,160,220,280].map(n=>'<path d="M'+n+' 20V300 M20 '+n+'H300"/>').join('')+'</g><text x="295" y="312" font-size="10" fill="currentColor">X</text><text x="8" y="14" font-size="10" fill="currentColor">Y</text>'+rows.map(p=>'<circle cx="'+x(p)+'" cy="'+y(p)+'" r="'+(p.id===selectedGeo?7:4)+'" fill="'+(p.kind==='car'?'var(--pink)':p.kind==='shop'?'var(--teal)':'var(--gold)')+'" stroke="currentColor" stroke-width="'+(p.id===selectedGeo?2:0.5)+'"><title>'+esc(p.name)+'</title></circle>').join('');
+}
+function renderGeo(){
+ const s=S.companion,rows=eligiblePoints({query:$('#geo-q').value,kind:$('#geo-kind').value,region:$('#geo-region').value,onlyFavorites:$('#geo-fav').checked,hideVisited:$('#geo-unvisited').checked});
+ $('#geo-count').textContent=rows.length+' de '+GEO.length+' pontos no catálogo';renderPlot(rows);
+ $('#geo-list').innerHTML=rows.map(g=>'<li><div class="info"><div class="nm">'+esc(g.name)+'</div><div class="sub">'+esc(g.area)+' · '+categories[g.kind]+' · X '+g.x+' / Y '+g.y+'</div><div class="note">GTA6 Atlas · '+g.snapshot+' · acesso não validado</div>'+sourceLink(g.url,'Consultar fonte')+'<div class="row"><button class="own" data-geo-action="select" data-geo-id="'+esc(g.id)+'" aria-pressed="'+(selectedGeo===g.id)+'">Destacar</button><button class="own" data-geo-action="favorites" data-geo-id="'+esc(g.id)+'" aria-pressed="'+s.favorites.includes(g.id)+'">'+(s.favorites.includes(g.id)?'Favorito':'Favoritar')+'</button><button class="own" data-geo-action="visited" data-geo-id="'+esc(g.id)+'" aria-pressed="'+s.visited.includes(g.id)+'">'+(s.visited.includes(g.id)?'Visitado':'Marcar visita')+'</button></div></div></li>').join('')||'<li class="note">Nada encontrado.</li>';
+}
+$('#geo-list').addEventListener('click',e=>{const b=e.target.closest('[data-geo-action]');if(!b)return;const {geoId:id,geoAction:action}=b.dataset;if(!GEO.some(p=>p.id===id))return;if(action==='select'){selectedGeo=id;renderGeo();return}if(!['favorites','visited'].includes(action))return;const a=S.companion[action];S.companion[action]=a.includes(id)?a.filter(x=>x!==id):[...a,id];persist();renderGeo();renderPlanner();renderJourney()});
+$('#geo-region').innerHTML+=[...new Set(GEO.map(g=>g.area))].sort().map(a=>'<option>'+esc(a)+'</option>').join('');
+['geo-region','geo-fav','geo-unvisited'].forEach(id=>$('#'+id).addEventListener('change',renderGeo));
+function renderPlanner(){
+ const s=S.companion,points=eligiblePoints(),sel=$('#plan-origin');
+ sel.innerHTML='<option value="">Selecione a origem</option>'+points.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+esc(p.area)+'</option>').join('');
+ sel.value=points.some(p=>p.id===s.origin)?s.origin:'';
+ const origin=points.find(p=>p.id===sel.value),targets=eligiblePoints({kind:$('#plan-kind').value,onlyFavorites:$('#plan-fav').checked,hideVisited:true});
+ const result=GTACore.plan(origin,targets,5);
+ $('#plan-results').innerHTML=!origin?'<li>Selecione um ponto de partida.</li>':result.map((r,i)=>'<li><div class="info"><div class="nm">'+(i+1)+'. '+esc(r.point.name)+'</div><div class="sub">'+esc(r.point.area)+' · '+Math.round(r.distance)+' unidades X/Y em linha reta</div><div class="note">Acesso não validado</div>'+sourceLink(r.point.url,'Consultar fonte')+'</div></li>').join('')||'<li>Nenhum ponto restante com os filtros atuais.</li>';
+}
+$('#plan-origin').addEventListener('change',()=>{S.companion.origin=$('#plan-origin').value;persist();renderPlanner()});
+['plan-kind','plan-fav'].forEach(id=>$('#'+id).addEventListener('change',renderPlanner));
+
 $('#map-sources').innerHTML=sourceRows(['gtabase-map','atlas','ggflex','mapgenie','standout','requests']);
 $('#mission-sources').innerHTML=sourceRows(['gtabase-missions','powerpyx','completion']);
 $('#source-list').innerHTML=sourceRows();
 ['geo-q','geo-kind'].forEach(id=>$('#'+id).addEventListener('input',renderGeo));
-const VIEWS=['missoes','mapa','carros','relogios','fontes'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'missoes';
+const VIEWS=['inicio','missoes','mapa','carros','relogios','explorar','fontes'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='mapa'){renderMap();renderGeo()}}
+  if(v==='mapa'){renderMap();renderGeo()}if(v==='inicio')renderJourney();if(v==='explorar')renderPlanner()}
 addEventListener('hashchange',route);
-renderSetup();renderChaps();renderChapter();renderNow();renderCars();renderWatches();renderMap();renderGeo();route();
+renderSetup();renderChaps();renderChapter();renderNow();renderCars();renderWatches();renderMap();renderGeo();renderPlanner();route();
 }
 </script>
 </body>
