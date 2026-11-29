@@ -5,7 +5,15 @@ import data from './generated/atlas.json';
 import {norm,plan,pointId} from './domain';
 import {toggle} from './state';
 import type {AtlasRow,Progress,Snapshot} from './types';
-const snapshot=data as Snapshot,rows=snapshot.rows,categories=snapshot.meta.categories;
+// JSON imports infer arrays rather than fixed tuples. Narrow every row at the boundary.
+function isAtlasRow(row:unknown):row is AtlasRow {
+ return Array.isArray(row)&&row.length===8&&[0,1,2,3,6,7].every(i=>typeof row[i]==='string')&&[4,5].every(i=>typeof row[i]==='number'&&Number.isFinite(row[i])&&row[i]>=0&&row[i]<=1024);
+}
+function parseSnapshot(input:typeof data):Snapshot {
+ const rows=input.rows.map((row,i)=>{if(!isAtlasRow(row))throw Error('Atlas: invalid row '+i);return row});
+ return {meta:input.meta,rows};
+}
+const snapshot=parseSnapshot(data),rows=snapshot.rows,categories=snapshot.meta.categories;
 const BASE='https://fbritoferreira.github.io/gta6/';
 const groupNames:Record<string,string>={Collectibles:'Colecionáveis',Activities:'Atividades',Crime:'Crime no jogo',Places:'Locais e serviços',Other:'Outros'};
 const cat=new Map(categories.map(c=>[c.key,c]));
