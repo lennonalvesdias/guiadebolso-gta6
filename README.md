@@ -1,0 +1,1 @@
+# guiadebolso-gta6
