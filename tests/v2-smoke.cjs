@@ -1,10 +1,10 @@
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve('dist'),mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp'};
 const target=process.argv[2],server=target?null:http.createServer((req,res)=>{try{const u=new URL(req.url,'http://localhost'),relative=decodeURIComponent(u.pathname).replace(/^\/+/,'');let f=path.resolve(root,relative||'index.html');if(!f.startsWith(root+path.sep)&&f!==root)throw Error('path');if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res)}catch{res.statusCode=404;res.end('Not found')}});
 (async()=>{
  if(server)await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const url=target?target.replace(/\/?$/,'/'): 'http://127.0.0.1:'+server.address().port+'/';
- const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{});
+ const browser=await (process.env.LEONIDA_BROWSER==='webkit'?webkit:chromium).launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{});
  try{
   const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1});
   const page=await ctx.newPage(),errors=[],tiles=[];
@@ -37,12 +37,12 @@ const target=process.argv[2],server=target?null:http.createServer((req,res)=>{tr
   await page.getByText('Abaixo do saldo mínimo',{exact:true}).waitFor();
   await go('carros');await page.getByRole('heading',{name:'Minha garagem'}).waitFor();assert.ok((await page.locator('main').innerText()).includes('1/79 marcados'));
   await go('relogios');await page.getByRole('heading',{name:'Relógios',exact:true}).waitFor();assert.ok((await page.locator('main').innerText()).includes('1/30 marcados'));
-  await go('mais');await page.getByRole('button',{name:'Exportar progresso'}).waitFor();
+  await go('game');await page.getByRole('heading',{name:'Jogue sem distrações.'}).waitFor();await page.getByRole('button',{name:'Garage Hunt'}).click();await page.getByRole('button',{name:'Mostrar locais do jogo'}).click();await page.getByLabel('Região',{exact:true}).selectOption({index:1});await page.getByLabel('Origem',{exact:true}).selectOption({index:1});await page.getByRole('button',{name:'Montar roteiro'}).click();await page.getByRole('heading',{name:'Próximo objetivo'}).waitFor();await go('mais');await page.getByRole('button',{name:'Exportar progresso'}).waitFor();
   const dl=page.waitForEvent('download');await page.getByRole('button',{name:'Exportar progresso'}).click();const d=await dl;assert.equal(d.suggestedFilename(),'leonida-progress.json');
   await go('inicio');await page.getByRole('heading',{name:'Central de comando'}).waitFor();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile overflow');
   await page.setViewportSize({width:1280,height:900});await page.screenshot({path:'preview-home-desktop.png',fullPage:true});
-  if(!target){
+  if(!target&&process.env.LEONIDA_BROWSER!=='webkit'){
    await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
    await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
    await ctx.setOffline(true);await page.reload();await page.getByRole('heading',{name:'Central de comando'}).waitFor();

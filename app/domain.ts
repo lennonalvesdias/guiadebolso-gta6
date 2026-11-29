@@ -1,7 +1,7 @@
 import raw from './generated/campaign.json';
 import type {Chapter,LegacyCar,Watch,Vehicle,Rule,Progress,AtlasRow} from './types';
 import '../src/intel.js';
-type Intel={progression:(m:Record<string,number>,c:number,manual:Record<string,string>,setup:boolean)=>Rule[];tasks:(m:Record<string,number>,c:number,manual:Record<string,string>,setup:boolean)=>Rule[];access:(v:Vehicle,r:Rule[])=>{entry:string;registration:string;spawn:string};budget:(cash:number|null,reserve:number|null,cost:number|null,min:number)=>{status:string;remaining:number|null;total:number|null}};
+type Intel={profiles:Record<string,Record<string,number>>;scoreRank:(rows:Vehicle[],weights:Record<string,number>)=>{id:string;score:number}[];progression:(m:Record<string,number>,c:number,manual:Record<string,string>,setup:boolean)=>Rule[];tasks:(m:Record<string,number>,c:number,manual:Record<string,string>,setup:boolean)=>Rule[];access:(v:Vehicle,r:Rule[])=>{entry:string;registration:string;spawn:string};budget:(cash:number|null,reserve:number|null,cost:number|null,min:number)=>{status:string;remaining:number|null;total:number|null}};
 export const intel=(globalThis as unknown as {GTAIntel:Intel}).GTAIntel;
 export const chapters=raw.chapters as Chapter[],cars=raw.cars as LegacyCar[],watches=raw.watches as Watch[],vehicles=raw.vehicles as Vehicle[];
 export const all=chapters.flatMap(c=>c.m.map(n=>({c:c.n,n,key:c.n+':'+n})));
