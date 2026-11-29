@@ -32,6 +32,8 @@ jobs:
         with:
           node-version: 22
       - name: Build da aplicação
+        env:
+          VITE_COPILOT_URL: ${{ vars.VITE_COPILOT_URL }}
         run: |
           npm ci
           npm run build

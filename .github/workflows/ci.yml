@@ -35,6 +35,13 @@ jobs:
         run: node tests/v2-smoke.cjs
       - name: WebKit — regressão mobile
         run: LEONIDA_BROWSER=webkit node tests/v2-smoke.cjs
+      - name: Copilot — consentimento e transporte simulado
+        run: |
+          node tests/copilot-ui.cjs
+          mv dist dist-default
+          trap 'rm -rf dist; mv dist-default dist' EXIT
+          VITE_COPILOT_URL=https://copilot.example.test npm run build
+          COPILOT_TEST_ENABLED=1 node tests/copilot-ui.cjs
       - name: Lockfile gerado
         if: always()
         uses: actions/upload-artifact@v4
