@@ -85,3 +85,7 @@ Workflow `knowledge.yml` executa segundas e quintas às 09:17 UTC ou manualmente
 ## Smart Recommendation Engine
 
 Motor local-first puro em `src/recommend.js`: prioriza conteúdo perdível, próxima missão, veículos com ranking por objetivo e requisitos de entrada/registro/orçamento, e pontos não visitados na região informada. Não usa dinheiro da reserva, não estima métricas desconhecidas nem garante spawn. Tela `#recomendacoes` recebe contexto de Game Mode, exige autorização para catálogos futuros, apresenta justificativas e links, e não modifica progresso. Preferências/favoritos e garagem registrada entram como filtros. Sem IA ou backend.
+
+## 2.3 — Game Mode e Atlas v3
+
+Sessões persistentes com meta de duração (não ETA), timer ativo, pausa, retomada, skip sem marcar visita, replanejamento e histórico dos últimos 30 encerramentos. Completionist usa categorias de atividades e colecionáveis como aproximação, não certifica 100% do jogo; Trophy Hunter fica pendente de catálogo auditado. Atlas oferece modo tela cheia via CSS, ícones por grupo, posição manual em coordenadas do jogo e transferência para Game Mode, roteiros salvos/importados/exportados via JSON sem dados financeiros nem progresso. Até 20 roteiros locais. Tiles permanecem remotos; não há download de cartografia. Posição manual exige região escolhida pelo jogador.
