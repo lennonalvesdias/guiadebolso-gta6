@@ -1,5 +1,9 @@
 # Guia de Bolso · GTA VI
 
+[![CI](https://github.com/lennonalvesdias/guiadebolso-gta6/actions/workflows/ci.yml/badge.svg)](https://github.com/lennonalvesdias/guiadebolso-gta6/actions/workflows/ci.yml) [![Deploy](https://github.com/lennonalvesdias/guiadebolso-gta6/actions/workflows/deploy.yml/badge.svg)](https://github.com/lennonalvesdias/guiadebolso-gta6/actions/workflows/deploy.yml)
+
+**Acesse:** https://lennonalvesdias.github.io/guiadebolso-gta6/
+
 Guia interativo de bolso para Grand Theft Auto VI, feito para usar no celular enquanto joga.
 
 ## O que tem
@@ -15,6 +19,12 @@ Guia interativo de bolso para Grand Theft Auto VI, feito para usar no celular en
 É uma página única, sem build e sem dependências. Abra `index.html` no navegador ou publique com GitHub Pages.
 
 O progresso fica salvo no `localStorage` do navegador. Quando a página roda como artifact no Claude, o progresso também é gravado no próprio artifact.
+
+## CI/CD
+
+- **CI** (`.github/workflows/ci.yml`): em todo push fora da `main` e em PRs, abre o `index.html` no Chromium (viewport de celular), falha em erro de JS, aba que não abre ou rolagem horizontal. Rode localmente com `node tests/smoke.cjs` (requer `playwright`).
+- **Deploy** (`.github/workflows/deploy.yml`): em push na `main` (ou manual em *Actions → Deploy → Run workflow*), roda o CI, publica no GitHub Pages e repete o smoke test contra a URL publicada. O link aparece no resumo da execução e no ambiente `github-pages` do repositório.
+- **Configuração única:** em *Settings → Pages*, defina *Source* como **GitHub Actions**.
 
 ## Fontes
 
