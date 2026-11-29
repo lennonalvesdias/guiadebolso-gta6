@@ -5,8 +5,8 @@ Guia interativo de bolso para Grand Theft Auto VI, feito para usar no celular en
 ## O que tem
 
 - **Onde estou:** na primeira abertura você informa o capítulo, a última missão concluída e o % do jogo. O guia marca o que veio antes e mostra a próxima missão.
-- **Missões:** as 91 missões principais e as opcionais, por capítulo, com "Faça" e "Evite", pontos sem volta, escolhas e missões por tempo limitado. Modo sem spoiler.
-- **Mapa de Leonida:** desenho próprio com as posições do pôster oficial e a mesma grade (colunas 1–9, linhas A–M). Busca por bairro, carro, relógio ou missão, com zoom e pinça. Cada item tem links para GTABase e Map Genie.
+- **Missões:** catálogo local por capítulo, dicas e progresso; links para guias externos e seis walkthroughs individuais. A classificação e a ordem do catálogo legado ainda precisam de revisão. Modo sem spoiler.
+- **Mapa de Leonida:** links para GTABase, GTA6 Atlas, GGFLEX e MapGenie, busca de coordenadas X/Y publicadas e esquema regional original (sem posições artificiais).
 - **Carros:** veículos especiais (standout) com local, valor de venda e de registro, acesso e o carro real que inspirou cada um. Marque os que você tem.
 - **Relógios:** locais conhecidos, progresso rumo aos cheats de 10 e 20 relógios e o relógio real que inspirou cada um.
 
@@ -18,8 +18,19 @@ O progresso fica salvo no `localStorage` do navegador. Quando a página roda com
 
 ## Fontes
 
+A aba Fontes registra procedência, limitações e data da consulta (28/11/2026). Os links abrem os mapas reais hospedados pelos respectivos provedores; a aplicação não copia seus tiles nem depende de endpoints privados. A amostra local de 16 coordenadas vem das camadas públicas de [veículos](https://gta6atlas.top/locations/standout-vehicles), [oficinas](https://gta6atlas.top/locations/mod-shops) e [propriedades](https://gta6atlas.top/locations/safehouses) do GTA6 Atlas, snapshot de 21/11/2026. Coordenadas do jogo não são latitude/longitude e não foram calibradas no SVG. A disponibilidade de veículos e serviços por capítulo não foi validada.
+
+
 Dados reunidos de guias da comunidade publicados após o lançamento (19/11/2026): GTABase, Game8, Leonida Players, Man of Many, GTA Bites, G2A, Metaforge, PowerPyx, allthings.how, gta6bugs e outros. O jogo é novo e alguns pontos ainda divergem entre guias.
 
 O mapa é um desenho original. A arte do pôster oficial da Rockstar não está incluída.
 
 GTA VI e Leonida são marcas da Rockstar Games. Projeto de fã, sem afiliação.
+
+## Evolução da base de dados
+
+- Preservar IDs existentes de missões, carros e relógios e a chave `gta6guia` no localStorage.
+- Adicionar registros com URL específica, data da fonte, coordenadas e sistema de referência; capítulo mínimo apenas quando comprovado. Não misturar X/Y de provedores sem calibração.
+- Distinguir localização documentada, confirmação em gameplay e aproximação regional. Dados antigos permanecem como legado, não como pontos confirmados.
+- Próxima etapa: avaliar licença/API de cada provedor antes de ingestão em escala; deduplicar spawns, comparar divergências e revisar condições de acesso e missões perdíveis. Não há sincronização automática nesta versão.
+- Validação desta revisão: sintaxe JS e smoke test de inicialização com DOM simulado; ainda é necessário testar no navegador real, incluindo Safari móvel e o carregamento dos mapas externos.
