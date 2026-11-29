@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de Bolso GTA VI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: companheiro de bolso, direto, sem spoiler à toa
+   IDEA: um cartão-postal de Leonida virado caderno de campo
+   PICTURE: o mapa estilizado de Leonida com pinos; na aba Missões, a régua dos 5 capítulos
+   COLOUR and TYPE: pôr do sol de Vice City (rosa, laranja, teal) sobre pêssego; Anton + Inter
+   LAYOUT: barra de progresso fixa, abas, uma coluna no celular */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff1e8,#1f0d24);--card:light-dark(#ffffff,#2d1534);--ink:light-dark(#2a0c2e,#fbe9f0);
+--mute:light-dark(#7a5a73,#c9a9c2);--line:light-dark(#f2d3c6,#46254d);
+--pink:#ff3d7f;--orange:#ff8a3d;--teal:light-dark(#00838a,#3fd6cf);--gold:light-dark(#b07800,#ffc94d);
+--sea:light-dark(#bfe9ec,#173a4a);--land:light-dark(#ffd9b8,#4a2a3a);--land2:light-dark(#ffc796,#5a3142)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,7vw,48px)}h2{font-size:28px}h3{font-size:20px}
+header.hero{background:linear-gradient(160deg,#ff3d7f 0%,#ff8a3d 55%,#ffc94d 100%);color:#2a0c2e;padding:22px max(5vw,16px) 18px}
+.hero p{margin:4px 0 0;font-weight:600}
+.now{margin-top:14px;background:rgba(255,255,255,.82);border-radius:14px;padding:12px 14px;color:#2a0c2e}
+.now b{display:block;font-size:18px}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.meter{font-size:13px;font-weight:600}.bar{height:8px;border-radius:9px;background:rgba(42,12,46,.15);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:#2a0c2e;border-radius:9px}
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;background:var(--bg);padding:8px max(5vw,10px);border-bottom:1px solid var(--line);overflow-x:auto}
+nav.tabs a{flex:1 0 auto;text-align:center;padding:11px 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700;min-height:44px}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:16px max(4vw,12px) 60px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=search],select{font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+input[type=search]{flex:1 1 220px}
+button,.chip{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.chap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 4px}
+.chap button{padding:8px 4px;font-size:13px;line-height:1.2;text-align:center}
+.chap button.on{background:var(--ink);color:var(--bg)}
+.chap small{display:block;font-weight:400;opacity:.8}
+.dd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.dd ul{margin:6px 0 0;padding-left:18px}.dd li{margin:4px 0}
+.do h3{color:var(--teal)}.dont h3{color:var(--pink)}
+@media(max-width:640px){.dd{grid-template-columns:minmax(0,1fr)}}
+.ms{list-style:none;margin:0;padding:0}
+.ms li{border-top:1px solid var(--line);padding:10px 0}
+.ms label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.ms input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:var(--pink)}
+.ms .n{font-weight:700}.ms .num{color:var(--mute);font-size:13px;margin-right:4px}
+.ms .tip{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.ms li.next{background:light-dark(#fff3f7,#3a1a40);margin:0 -10px;padding:10px;border-radius:10px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.t-pnr{background:var(--pink);color:#fff}.t-ch{background:var(--orange);color:#2a0c2e}.t-time{background:var(--gold);color:#2a0c2e}.t-heist{background:var(--teal);color:#fff}
+.t-ok{background:var(--teal);color:#fff}.t-rep{background:var(--line);color:var(--ink)}
+.hiddenm{color:var(--mute);font-style:italic}
+.mapwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--sea);height:min(72vh,620px);touch-action:none}
+.mapwrap svg{width:100%;height:100%;display:block}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;padding:0;font-size:20px}
+.pin{cursor:pointer}.pin circle{stroke:#fff;stroke-width:1.6}
+.pin.got circle{opacity:.45}
+.pin.sel circle{stroke:#2a0c2e;stroke-width:3}
+.land{fill:var(--land);stroke:var(--land2);stroke-width:3}.lake{fill:var(--sea)}.swamp{fill:light-dark(#cfe3b0,#3d4a35);opacity:.55}.hill{fill:light-dark(#e9c9a0,#5e3a46);opacity:.6}
+.roads path{fill:none;stroke:#fff;stroke-width:5;opacity:.9}.grid line{stroke:light-dark(#4aa9b8,#2d6b80);stroke-width:1.2;opacity:.45}
+.glab{fill:light-dark(#2a6b78,#7cc3d0);font-family:Inter,sans-serif;font-weight:600}.rlab.big{fill:light-dark(#5a2a3a,#f3c9d6)}.rlab.small{fill:light-dark(#6a4a4a,#d9b9b0)}
+.shield rect{fill:light-dark(#2b4fa0,#3b63c0);stroke:#fff;stroke-width:1.5}.shield text{fill:#fff;font-family:Inter,sans-serif;font-weight:700}.rlab{font-family:Anton,sans-serif;letter-spacing:.5px;fill:light-dark(#8a4a3a,#e8b8a8);pointer-events:none}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:8px 2px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.detail{position:absolute;left:10px;right:10px;bottom:10px;background:var(--card);border-radius:14px;padding:12px 14px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.detail[hidden]{display:none}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:11px 0}
+.list .info{flex:1}.list .nm{font-weight:700}.list .sub{font-size:14px;color:var(--mute)}
+.own{flex:none;min-width:96px}
+.own[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.insp{margin-top:3px;color:var(--ink)}.insp .tag{margin-left:2px}
+.money{white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute)}
+.save{position:fixed;right:12px;bottom:12px;font-size:13px;background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none}
+.save.on{opacity:.92}
+@media(prefers-reduced-motion:reduce){.save{transition:none}}
+.setup h3{font-size:22px;margin-bottom:4px}.setup .chap button{background:#fff;color:#2a0c2e;border-color:rgba(42,12,46,.2)}.setup .chap button.on{background:#2a0c2e;color:#fff}
+.setup label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}.setup select,.setup input{width:100%;background:#fff;color:#2a0c2e}
+.setup #spct{font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid rgba(42,12,46,.2);min-height:44px}
+.go{background:#2a0c2e;color:#fff;border:0;width:100%;margin-top:14px}.link{background:none;border:0;padding:4px 0;min-height:32px;text-decoration:underline;font-size:14px;color:#2a0c2e}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Guia de bolso · GTA VI</h1>
+  <p>Missões por capítulo, mapa, carros e relógios. Seu progresso fica salvo.</p>
+  <div class="now" id="now"></div>
+  <div class="now setup" id="setup" hidden></div>
+</header>
+<nav class="tabs" aria-label="Seções">
+  <a href="#missoes" data-v="missoes">Missões</a>
+  <a href="#mapa" data-v="mapa">Mapa</a>
+  <a href="#carros" data-v="carros">Carros</a>
+  <a href="#relogios" data-v="relogios">Relógios</a>
+</nav>
+<main>
+  <section id="v-missoes">
+    <div class="row" style="justify-content:space-between">
+      <h2>Missões</h2>
+      <button id="spoil" class="chip" aria-pressed="true">Sem spoiler</button>
+    </div>
+    <div class="chap" id="chaps"></div>
+    <div id="chapbody"></div>
+    <div class="card">
+      <h3>Regras gerais</h3>
+      <ul>
+        <li>Não dá pra rejogar missão nem escolher capítulo. Faça um save manual em outro slot antes de cada fim de capítulo e de cada golpe (heist).</li>
+        <li>Se um objetivo não aparece, troque de protagonista: Jason e Lucia têm contatos diferentes. Veja também as mensagens e o menu História.</li>
+        <li>Terminar a história libera a lista de cheats, e você continua no mundo aberto.</li>
+        <li>Missões da história não têm medalha de ouro; elas ficam nos estandes de tiro e nas corridas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="v-mapa" hidden>
+    <h2>Mapa de Leonida</h2>
+    <div class="row" style="margin:10px 0">
+      <input type="search" id="mq" placeholder="Buscar local, carro, relógio, missão…" aria-label="Buscar no mapa">
+    </div>
+    <div class="row" id="mf"></div>
+    <div class="legend"><span style="--c:var(--gold)">Relógio</span><span style="--c:var(--pink)">Carro</span><span style="--c:var(--teal)">Local / missão</span><span style="--c:#999">Já pego</span></div>
+    <div class="mapwrap" id="mapwrap">
+      <svg id="map" viewBox="55 55 1542 2150" aria-label="Mapa estilizado de Leonida"></svg>
+      <div class="zoom"><button id="zin" aria-label="Aproximar">+</button><button id="zout" aria-label="Afastar">−</button><button id="zre" aria-label="Recentralizar">⟲</button></div>
+      <div class="detail" id="det" hidden></div>
+    </div>
+    <p class="note">Desenho próprio de Leonida, com posições tiradas do pôster oficial “Visit Leonida” e a mesma grade (colunas 1–9, linhas A–M). Cada item mostra a célula, como <b>G7</b>, para você achar no pôster. Litoral simplificado; os pinos ficam no bairro citado pelos guias. Para o ponto exato, cada item tem links para os mapas interativos do GTABase e do Map Genie. Busque também por bairros (ex.: Downtown, Key Lento).</p>
+    <h3 style="margin-top:14px">Resultados <span id="mcount" class="note"></span></h3>
+    <ul class="list" id="mlist"></ul>
+  </section>
+
+  <section id="v-carros" hidden>
+    <h2>Carros especiais (Standout)</h2>
+    <p class="note">Cada standout nasce sempre no mesmo lugar e reaparece depois de um tempo. Mire no veículo para ver nome, segurança e valor. Venda na oficina do Randy ou registre para guardar. Só dá pra registrar depois de “Moses” (cap. 2), e carros com “Clonador” só saem depois de liberar o clonador de chave no cap. 3.</p>
+    <div class="row" style="margin:10px 0">
+      <input type="search" id="cq" placeholder="Buscar carro, região ou carro real (ex.: Ferrari)…" aria-label="Buscar carro">
+      <select id="cc" aria-label="Classe"></select>
+      <select id="co" aria-label="Status"><option value="">Todos</option><option value="1">Tenho</option><option value="0">Não tenho</option></select>
+    </div>
+    <p class="note" id="ccount"></p>
+    <p class="note">“Inspiração real” com selo <b>modelo</b> vem de guias da comunidade; <b>só a marca</b> indica a marca real que a fabricante do jogo parodia, quando o modelo exato ainda não foi identificado.</p>
+    <ul class="list" id="clist"></ul>
+  </section>
+
+  <section id="v-relogios" hidden>
+    <h2>Relógios de luxo</h2>
+    <div class="card">
+      <b id="wprog"></b>
+      <div class="bar" style="background:var(--line)"><i id="wbar" style="background:var(--gold)"></i></div>
+      <p class="note" style="margin:8px 0 0">O jogo tem 34 relógios (alguns guias contam 35). Com 10 você libera o cheat “Avançar o tempo” e com 20 o “Pausar a hora do dia”, os dois só depois do fim da história. Cheat ativo desliga troféus e save. Brilho dourado = relógio; ligue o Foco dentro das operações de gangue para destacar os valiosos. Nenhum guia publicou os 34 ainda.</p>
+    </div>
+    <div class="row" style="margin:10px 0">
+      <input type="search" id="wq" placeholder="Buscar relógio, região ou marca real (ex.: Rolex)…" aria-label="Buscar relógio">
+      <select id="wo" aria-label="Status"><option value="">Todos</option><option value="1">Peguei</option><option value="0">Falta</option></select>
+    </div>
+    <p class="note">Crowex parodia a Rolex e a B&G Ark Royal, o Royal Oak da Audemars Piguet. A inspiração da Novak Laurent como marca ainda não foi confirmada.</p>
+    <ul class="list" id="wlist"></ul>
+  </section>
+  <p class="note">Dados reunidos de guias da comunidade publicados entre 19 e 28/11/2026 (GTABase, Game8, Leonida Players, Man of Many, GTA Bites, G2A, Metaforge e outros). O jogo é novo e os guias ainda divergem em alguns pontos.</p>
+</main>
+<div class="save" id="saved">Salvo</div>
+
+<script type="application/json" id="state" data-own="1">{"m":{},"w":{},"c":{},"spoil":true,"setup":false,"pct":null,"ts":0}</script>
+<script data-own="1">
+{
+const TPL = document.documentElement.cloneNode(true);
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- ÁREAS (posição aproximada no mapa 600x800) ---------- */
+/* Coordenadas tiradas do pôster oficial "Visit Leonida" (grade 1–9 × A–M). */
+const A = {
+ 'Lummox County':[822,455],'Bonanza':[795,322],'Moreau':[852,376],'Grayson':[628,492],'Mount Kalaga':[822,512],'Tallaloko':[1000,430],'Millport':[1088,520],
+ 'Manifest Canyon':[643,666],'Frogswater':[732,777],'Port Gellhorn':[500,812],'Kelly County':[652,1142],'Buckskin Swamp':[792,1070],
+ 'North Leonard County':[988,570],'Ambrosia':[917,806],'Waning Sands':[1222,730],'Belville':[1086,895],
+ 'Capri':[474,1192],'North Mariana':[660,1300],'Manatee\'s Rest':[640,1520],'Grassrivers':[745,1500],'Watson Bay':[713,1592],'Bobcat Key':[542,1452],'Pelican Valley':[862,1660],
+ 'Key Lento':[938,1880],'Hamlet':[925,1552],'Vice-Dale NW':[900,1110],
+ 'Stockyard':[1195,1017],'La Perle':[1122,1050],'Crosstown':[1152,1122],'Little Cuba':[1090,1205],'Salton':[1026,1222],'Balsero':[966,1130],
+ 'Southside':[1030,1470],'Peacock Estates':[1090,1490],'Leaf Links':[1279,944],
+ 'Waxman Island':[1273,1205],'Casanova Island':[1315,1070],'Vespucci Island':[1280,1107],'Rialto Islands':[1266,1057],'Starfish Island':[1298,1163],
+ 'Washington Beach':[1428,1005],'Vice Beach':[1408,1106],'Ocean Beach':[1423,1181],'Catalan Key':[1203,1452],'Gloriana Key':[1316,1413]
+};
+const P = {'Hyde Island':[950,260],'Saint Attaway Islands':[873,295],'Okchiloha Bay':[720,290],'Partridge Bay':[1042,263],'Frampton Islands':[1063,330],'Featherstone Islands':[628,353],
+ 'MacAlister Gold Mine':[776,382],'East Lummox County':[1052,400],'Tallaloko Lakeside Resort':[997,415],'San Malo Bay':[548,483],'South West Lummox County':[634,542],'Millport Basin':[1222,512],
+ 'Zephyr Islands':[412,576],'Little Hardin Island':[1280,560],'Richard Barebone State Park':[1180,600],'Mount Hailes Country Club':[1097,617],'North Kelly County':[812,632],
+ 'Draper Island':[405,677],'Father Scrumpy\'s':[575,656],'Lake Leonida':[998,708],'Ambrosia Raceway Park':[892,690],'Thrillbilly Mud Club':[795,710],'Sabal Palms':[1162,730],'Vinewood Beach':[1302,757],
+ 'Draper Bay':[418,777],'Allied Crystal':[906,845],'Wild Hog Point':[406,880],'Chateau Cellerica':[1045,860],'Sandbars':[235,915],'Borrachero Sound':[372,926],'Emerald Springs':[759,950],
+ 'South Leonard County':[1003,980],'Decor District':[1199,980],'Crude Islands':[310,988],'Gellhorn Raceway':[495,983],'Washington Island':[1370,980],'Gellhorn':[581,1010],'Leonida State Prison':[668,1043],
+ 'Penmarch Isle':[1320,1000],'Oldby Island':[1382,1035],'Bayside':[1186,1068],'Catalan Island':[1235,1088],'Fleeca Field':[1050,1100],'Rockridge':[1078,1125],'Salton Memorial Island':[1293,1127],
+ 'Capri Sound':[358,1145],'Tisha-Wocka Flea Market':[913,1135],'Sahara Arena':[1192,1165],'Downtown':[1160,1209],'West Vice-Dale County':[752,1210],'Belpoint':[290,1241],'Nehrling River':[628,1253],
+ 'Port Vice City':[1330,1257],'VCIA (aeroporto)':[933,1290],'Catalan Bay':[1373,1305],'Breakwater Quarry':[714,1318],'Tequesta':[1112,1346],'Tequesta Retreat':[1203,1338],'Dalton Island':[1428,1345],
+ 'Bobcat Bight':[458,1338],'Big Pine':[650,1408],'Sahara Network Data Center':[762,1405],'Vice City Oceanarium':[1220,1390],'Courtland Park':[1182,1420],'Bluegrass':[925,1431],'Tola Bay':[568,1418],
+ 'Peacock Bay':[1097,1446],'Henry J Edwards Airport':[603,1488],'Hamlet Correctional Institution':[910,1527],'Boone Speedway':[908,1578],'South Vice-Dale':[1020,1532],'Paradise RV Park':[778,1536],
+ 'JH Power Station':[1040,1612],'Peregrine Bay':[1050,1665],'Corsair Key':[1115,1668],'Shoeless Keys':[998,1715],'Leonida Bay':[622,1720],'Cottonmouth Lake':[840,1735],'Gambit Bay':[927,1778],
+ 'Riquezas Keys':[360,1876],'Goose Key':[459,1914],'Permit Keys':[601,1908],'Southwind':[540,1932],'Maroon Key':[743,1945],'Mile Zero Air Station':[456,1965],'Abismo Key':[744,2018],'Leonida Straits':[492,2120]};
+const AREAKEYS = Object.keys(A);
+
+/* ---------- MISSÕES ---------- */
+const CH = [
+ {n:1,t:'Just Like Paradise',where:'Leonida Keys',pnr:'Tourist Trap',
+  m:['Prologue','Gone Fishing','Gear Up','Just a Scratch','Lab Fees','Unwanted Attention','Pipework','Hey Arnold!','Island Dreams','Feng Shui','Coming Home','Buck Me','Clean Up After Donnie','Down to Earth','Clear Skies','Day Release','Swamped','Don Gone','Recalibration','Tourist Trap','Home Sweet Home','Discharge Time'],
+  opt:['Get Shirley\'s Rum','Steal the Scooter','Pick Up Groceries','Buy Flowers','Buy Lucia a Necklace','Get The Chop','Get Lucia\'s Clothes','Find the Lost Drugs'],
+  doo:['Antes de buscar a Lucia em Coming Home: conserte a casa do Jason (os corações contam para o relacionamento) e faça as tarefas da soltura: roupas, colar, flores, compras e o corte de cabelo.','Depois de Down to Earth, medite com a Lucia no deque de casa: é o 1º dos 18 pontos de meditação.','Faça as missões da Shirley (rum e scooter) e ache as drogas perdidas antes de Tourist Trap.','Pegue o estoque do papagaio atrás da Three Sheets Liquor (cerca de $2.400).','Antes de Tourist Trap, passe o dinheiro para a Poupança da Família (até a meta de $5.000).'],
+  dont:['Não comece Tourist Trap sem preparar o dinheiro: o que estiver na conta corrente, na carteira ou no esconderijo some. Em Discharge Time a conta BuckMe é esvaziada.','Não se apegue a carro achado no cap. 1: só dá pra registrar a partir de Moses (cap. 2).','Não melhore carro ainda; espere o cap. 2.']},
+ {n:2,t:'Paradise Lost',where:'Port Gellhorn',pnr:'Checking Out',
+  m:['What\'s in the Bag?','Ambulance Chaser','Just Moved In','Girls\' Trip','Moses','Daily Driver','Slam Dunk','Breakfast Run','Coffee Break','Afternoon Delight','Checking Out'],
+  opt:['Pick Up a Gun','Hit Avery Pawn','Hit Kingpin Bowling','Missing Person','Thrillbillies','Twist Wrist, Smash, Grab'],
+  doo:['Em Slam Dunk, pegue o dinheiro extra do Dr. Bill antes de sair da pista com os analgésicos.','Antes de Checking Out: ajude o Wyman com o carro no estacionamento, pegue as cartas de Victor Maravilla, Bryson Powers e Vicki e leia as duas publicações do motel.','Pague $900 à Linda (Behind on Payments) para recuperar o colar da Lucia.','Termine o caso das pessoas desaparecidas de Kelly County e retire os carros apreendidos em Port Gellhorn.','Hit Kingpin Bowling tem o relógio Crowex Octane “Orca”.'],
+  dont:['Não comece Checking Out antes de ter uns $15.000 e terminar o que quer: o Starlet Motel deixa de ser sua casa.','Não deixe o Kyle morrer nem o avião cair: isso pode quebrar a linha do Kyle e o troféu de Strangers & Freaks. Salve antes.']},
+ {n:3,t:'T*ts Ass Drug Money',where:'Vice City',pnr:'The Cartel Heist',
+  m:['Welcome to Vice City','Dealer\'s Choice','Meet the Heders','Dubious Provenance','Mami Knows Best','South Leonida Real Estate','Tyrone','Here, Kitty Kitty','Car Service','Top Billing','Boobie Time','First Impressions','Caught Slipping','Crosstown Traffic','Credit Check','Steal the Zorrusso for Randy','Sinfrontera National Bank','Security Expert','Ride or Die','Company Property','The Missing Link','Safe Word','Cooties','Bricked Up','Hidden Charges','The Cartel Heist'],
+  opt:['Get Your Wheels','Race Against Yago'],
+  doo:['Em Dealer\'s Choice, leve o produto puro: o negócio fica tranquilo.','Em Dubious Provenance, entregue a estátua ao Halifax: você ganha o relógio “Bobby Ambrose” e depois a estátua de volta e a garagem dele. Poupar o Halifax dá pontos positivos no perfil criminal.','Comece Race Against Yago assim que aparecer: é por tempo limitado.','Neste capítulo você libera o clonador de chave; muitos carros raros dependem dele.'],
+  dont:['Não recuse a estátua se quer o conteúdo todo: dizer não fecha as partes seguintes e o pagamento.','Com o produto “cortado” o comprador percebe e pode virar tiroteio.','Não entre em The Cartel Heist sem um save separado.']},
+ {n:4,t:'Vice City, Baby',where:'Vice City',pnr:'Sunset',
+  m:['Ocean Beach','Another Life','Company Cars','Lawyer Up','Party Hard','Heavy Lifting','Photo/Shoot','Making Gainz','Watch It','Cash Injections','Amateur Hour','Dirty Work','Too Much Baggage','Adventures in Babysitting','Fresh Evidence','Power Play','Child\'s Play','Headliners','Close Surveillance','Delivery Method','Team Building','Fully Catered','VCIA Takedown','Sunset','Starting From Zero'],
+  opt:['Bad Driver!','This is a Free Call From…','Attend Eddie Acosta\'s Party','That\'s Where the Money Is'],
+  doo:['Em Bad Driver!, poupe o Felipe; em VCIA Takedown, poupe o Omar: os dois contam a favor no perfil criminal.','Faça “This is a Free Call From…” enquanto estiver disponível: é por tempo limitado.','Antes de Sunset, termine as linhas do Andy, Bret, Tyrone e Pilot Pete.','Salve em outro slot antes da última missão do capítulo: há uma escolha que pesa no final.'],
+  dont:['Não comece Sunset com pendências: dali o jogo vai direto para o cap. 5.','A procura pelo Felipe pode fechar quando Power Play começa.']},
+ {n:5,t:'Top of the World, Ma',where:'Vice City e Leonida',pnr:null,
+  m:['Bird in the Hand','Taking Liberties','VC Baby','Doggie Bag','Operation Savage Glory','Protective Custody','The End of the Road'],
+  opt:[],
+  doo:['Salve antes de Protective Custody e de The End of the Road: as escolhas do final decidem o desfecho.','Para o melhor final, os guias recomendam manter um perfil criminal limpo (poupar Arnold, Halifax, Felipe, Omar).'],
+  dont:['Não sobrescreva seu último save antes do final se quiser ver o outro desfecho.']}
+];
+const TIP = {
+ 'Hey Arnold!':['ch','Matar ou poupar o Arnold. Poupar: perfil “Contido” e, segundo alguns guias, o Brian te paga $10.000 no cap. 4.'],
+ 'Island Dreams':['','Libera os mergulhos de tesouro do Kenton nas Keys.'],
+ 'Coming Home':['ch','Conserte a casa antes. No Rusty Anchor, aceitar ou recusar a dança da Lucia mexe no relacionamento.'],
+ 'Down to Earth':['','Depois, medite com a Lucia no deque (1º de 18).'],
+ 'Tourist Trap':['pnr','Ponto sem volta do cap. 1. Proteja o dinheiro antes.'],
+ 'Discharge Time':['','A conta BuckMe do Jason é esvaziada aqui.'],
+ 'Moses':['','A partir daqui dá pra registrar carros.'],
+ 'Slam Dunk':['','Pegue o dinheiro do Dr. Bill antes de sair da pista.'],
+ 'Checking Out':['pnr','Ponto sem volta do cap. 2.'],
+ 'Dealer\'s Choice':['ch','Puro (tranquilo) ou cortado (o comprador percebe).'],
+ 'Dubious Provenance':['ch','Entregar a estátua ao Halifax rende o relógio “Bobby Ambrose” e a continuação da história.'],
+ 'Steal the Zorrusso for Randy':['','Guarde: o Randy é quem compra seus carros.'],
+ 'Sinfrontera National Bank':['','Preparação do Cartel Heist.'],'Security Expert':['','Preparação do Cartel Heist.'],'The Missing Link':['','Preparação do Cartel Heist.'],'Safe Word':['','Preparação do Cartel Heist.'],
+ 'The Cartel Heist':['heist','Golpe que fecha o cap. 3. Salve antes.'],
+ 'Power Play':['','Pode fechar a procura pelo Felipe.'],
+ 'VCIA Takedown':['heist','Golpe. Poupar o Omar conta a favor no perfil.'],
+ 'Sunset':['pnr','Ponto sem volta do cap. 4: segue direto para o cap. 5.'],
+ 'Protective Custody':['ch','Escolha no final da missão influencia o desfecho.'],
+ 'The End of the Road':['ch','Última escolha da história. Salve antes.'],
+ 'Race Against Yago':['time','Por tempo limitado: faça assim que aparecer.'],
+ 'This is a Free Call From…':['time','Por tempo limitado.'],
+ 'Get Shirley\'s Rum':['','Some em Tourist Trap. Leva ao estoque do papagaio.'],'Steal the Scooter':['','Some em Tourist Trap.'],
+ 'Find the Lost Drugs':['','Some em Tourist Trap. Venda os pacotes antes.'],
+ 'Missing Person':['','Três turistas desaparecidos; dois finais com Alvan West. Termine no cap. 2.'],
+ 'Hit Kingpin Bowling':['','Tem o relógio Crowex Octane “Orca”.'],
+ 'Thrillbillies':['','Linha do Billy; continua disponível depois da história.'],
+ 'Bad Driver!':['ch','Poupe o Felipe (perfil).']
+};
+const TAGS={pnr:['t-pnr','sem volta'],ch:['t-ch','escolha'],time:['t-time','tempo limitado'],heist:['t-heist','golpe']};
+
+/* ---------- RELÓGIOS ---------- */
+const W = [
+ ['Crowex Octane “Orca”','Port Gellhorn','Kingpin Bowling (operação Kolt & Associates): mesinha na sala vermelha a sudeste, ao lado das pistas. Não precisa do código do cofre.',1],
+ ['Crowex Octane “Kaleidoscope”','Casanova Island','Mansão do lado norte, em frente à casa com o Toros dourado. Portão, porta dos fundos, porta de vidro, sobe ao quarto: mesinha ao lado da cadeira vermelha.',1],
+ ['Crowex Ambassador “Breakfast”','Crosstown','Hotel Marbelle abandonado: cofre do térreo, código 955214 (bilhete no telhado depois da assombração).',1],
+ ['Crowex Ambassador','Little Cuba','Casa Guardia: pela porta em arco do escritório, sala lateral com escada; na bancada ao lado da caixa de luvas brancas.',1],
+ ['Novak Laurent Alcazar','Key Lento','Casa da festa na Dolphin Dr: escada externa, primeiro quarto à esquerda, mesa da janela ao lado da revista.',1],
+ ['B&G Ark Royal Quantum (Lucia)','Manatee\'s Rest','Casa a noroeste de Manatee\'s Rest com um homem jogando VR: cofre na prateleira em frente ao banheiro.',1],
+ ['B&G Ark Royal Quantum (Lucia)','Watson Bay','Esconderijo de Watson Bay: 2º andar, na mesa em frente aos monitores.',1],
+ ['Crowex Octane Elite (Lucia)','Watson Bay','Palmer Fishing Warehouse: prédio norte, 2º andar, mesa no meio da sala. Um guia situa em Bobcat Key.',1],
+ ['Crowex Octane “Bobby Ambrose”','Crosstown','Recompensa opcional de Dubious Provenance (cap. 3): o Halifax deixa como garantia se você entregar a estátua. Pode não contar entre os 34.',1],
+ ['Crowex Octane “Midas”','Vice-Dale NW','Leonida Carrier Warehouse: abra o cofre (código 9256); o relógio está na mesa da sala seguinte.',0],
+ ['Novak Laurent Argonaut','Southside','Kamar Devon Community Center: suba no telhado pelo SUV, desça no pátio, sala sul, mesa ao lado do monitor.',0],
+ ['Novak Laurent Argonaut','Catalan Key','Mansão à beira d\'água, a sudoeste da rotatória: caixa no sofá azul do terraço acima da piscina.',0],
+ ['B&G Ark Royal Ashore (ouro branco)','Balsero','Saber Shipping: mesa na sala perto da escada, a do cofre aberto.',0],
+ ['B&G Ark Royal Ashore','Southside','Trap House de Southside: na cozinha, lado direito da casa.',0],
+ ['Crowex Octane “Pluto”','Little Cuba','Prédio roxo (o do bilhete na geladeira): 3º andar.',0],
+ ['Crowex Submerge (Domestobot)','Crosstown','Mostre o dedo do meio para o Domestobot: ele abre um compartimento com o relógio e $1.800.',0],
+ ['B&G Ark Royal Ashore (cerâmica preta)','Hamlet','Achados e perdidos do aeroporto. Fique no terminal da frente; não passe da segurança.',0],
+ ['Relógio de luxo','Hamlet','Esconderijo do PTT no centro comunitário: mesa da sala principal.',0],
+ ['B&G Ark Royal Ashore','Waning Sands','Na cômoda do quarto, de frente para a cama.',0],
+ ['Novak Laurent Haute Grandeur','Vice Beach','Telhado, canto sudoeste, no sofá.',0],
+ ['B&G Ark Royal Ashore Chrono','Vice Beach','Na mesa do andar de cima.',0],
+ ['B&G Ark Royal Quantum (Lucia)','Leaf Links','Na garagem ao lado do Vapid Brimstone Golfer (mansão da Delamore Dr).',0],
+ ['Relógio de luxo (cachorro)','Vice Beach','De manhã, um cachorro na praia te leva até ele.',0],
+ ['Novak Laurent Argonaut','Capri','Em cima da cama da suíte principal.',0],
+ ['B&G Ark Royal Ashore Chrono','Capri','No cofre entre os dois quartos.',0],
+ ['Crowex Ambassador','Capri','Andar de cima, no rack da TV.',0],
+ ['Relógio de luxo (iate)','Capri','No cofre de um iate afundado.',0],
+ ['Relógio de luxo','Key Lento','No cofre da casa do jogador de VR.',0],
+ ['Relógio de luxo','Gloriana Key','2º andar, lado sudoeste da piscina.',0],
+ ['B&G Ark Royal','Ambrosia','No cofre da casa onde um homem usa óculos de VR.',0]
+].map((r,i)=>({id:'w'+i,name:r[0],area:r[1],spot:r[2],conf:r[3]}));
+
+/* ---------- CARROS ---------- */
+const C = [
+ ['Progen Purple Drank Emerus','Supercarro','Waxman Island','Contêiner na Chatfield Storage & Logistics','$29–30 mil','','Destrancado'],
+ ['Progen Royal Ruby Emerus','Supercarro','Vespucci Island','Garagem pequena na entrada da mansão, Neptune Circle (entre pela lateral; guardas no portão)','$33.000','$29.900','Destrancado'],
+ ['Granforma Tsunami Zorrusso','Supercarro','Peacock Estates','Garagem de mansão, lado sul','$23.375','$87.400','Clonador'],
+ ['Truffade Andrew Node\'s Thrax','Supercarro','Starfish Island','Garagem de mansão na Sabal Cir, sul da ilha','$23.375','$70.000','Destrancado'],
+ ['Pegassi Gold Rope Infernus','Supercarro','Ambrosia','Sob a varanda de uma casa à beira d\'água, Reservoir St','$17.160','$34.750','Clonador'],
+ ['Pegassi Valiant Tempesta','Supercarro','Washington Beach','Pátio do Vice Museum of Art','','','Clonador'],
+ ['Pegassi Gold Rush Tempesta','Supercarro','Ocean Beach','Em frente ao Cirque de Cuisine (rastreador avançado)','','','Clonador'],
+ ['Pegassi Vitello (dourado)','Supercarro','Waning Sands','Garagem de mansão na Flamingo Parkway, leste de Belville','','',''],
+ ['Grotti Itali RSX','Supercarro','Rialto Islands','Garagem equipada nas Rialto Islands','','','Clonador'],
+ ['Pfister Class Act Comet','Esportivo','Starfish Island','Entrada de mansão com dois portões de garagem, sudoeste','$11.050','$34.250','Clonador'],
+ ['Invetero Enforcer Coquette','Esportivo','Capri','Expositor em frente à delegacia da Vela Rota Dr','','','Clonador'],
+ ['Buckingham Bourbon Windsor','Esportivo','Stockyard','Estúdio Sound4Sound (portas duplas a oeste, depois à direita)','$24.000','$9.500','Destrancado'],
+ ['Vapid Red Hot Hustler','Esportivo','Capri','Estacionamento dos fundos de um hotel na Vela Rota Dr','$6.545','$6.550','Trancado'],
+ ['Vapid DriveShaft Hustler','Esportivo','Key Lento','Jardim de uma casa grande na Dolphin Dr, sudeste','','',''],
+ ['Declasse Cousin Carlo\'s Akane','Esportivo','Key Lento','Em frente à pizzaria Cousin Carlo\'s, sudoeste','$1.595','','Destrancado'],
+ ['Bravado Devil\'s Rope Gauntlet','Muscle','Ambrosia','Dentro da Hog Stars Garage, Acacia St (claraboia pela escada sudoeste)','$21.890','$8.500','Destrancado'],
+ ['Bravado Gauntlet Hellfire','Muscle','Hamlet','Ferro-velho da M7 a leste da Boone Speedway, Galerina St (rastreador básico)','','',''],
+ ['Dundreary Cherry Bomb Chino','Muscle','Little Cuba','Dentro do portão do Saber Shipping Yard, Northbrook Dr','$13.695','$5.300','Destrancado'],
+ ['Bravado Copperheads Gauntlet','Muscle','Ambrosia','Garagem de casinha à beira do rio, Reservoir St, nordeste','$10.120','$28.400','Trancado'],
+ ['Imponte Bloodbath Phoenix','Muscle','Salton','Sob o toldo da Slator Towing Inc (pule o muro baixo na SW 8th Ave)','$9.185','$3.550','Destrancado'],
+ ['Declasse Caliente Picador','Muscle','North Mariana','Contêiner amarelo na Breakwater Quarry (trator + abridor de contêiner)','$7.520','$2.950','Destrancado'],
+ ['Vapid Firebug Dominator','Muscle','Port Gellhorn','Em frente ao motel abandonado La Cascara','$7.205','$2.950','Trancado'],
+ ['Albany Verdant Buccaneer','Muscle','Tallaloko','Em frente ao maior galpão do cultivo de maconha da M7','$7.085','$2.800','Destrancado'],
+ ['Albany Driveshaft Devanity','Muscle','North Leonard County','Celeiro pequeno ao lado de uma escavadeira numa fazenda','$6.490','$21.750','Trancado'],
+ ['Declasse Pink Gin Tulip','Muscle','La Perle','Entrada norte da JanJak\'s Garage, Del Rio Blvd (escada no telhado, lado oeste)','$6.325','$2.450','Destrancado'],
+ ['Vapid Grady\'s Slamvan','Muscle','Moreau','Toldo da Grady\'s Family Store abandonada, Rockledge Rd','$5.225','$17.500','Trancado'],
+ ['Albany Teniente Manana','Muscle','Hamlet','Galpão do ferro-velho M7 Nova Auto','$3.795','$1.450','Destrancado'],
+ ['Classique Emancipator Stallion','Muscle','Ambrosia','Garagem atrás de uma casa caindo aos pedaços, logo a oeste','$3.190','$10.650','Trancado'],
+ ['Declasse Mountain Yosemite','Muscle','Watson Bay','Garagem aberta ao lado de uma casa, extremo nordeste','$2.200','$6.250','Trancado'],
+ ['Vapid Smush! Ganado','Muscle','Kelly County','Beira de estrada, sul de Kelly County','$1.730','','Destrancado'],
+ ['Declasse Martha\'s Vamos','Muscle','Bonanza','Galpão abandonado no fim de uma estrada saindo da Rockledge Rd','$1.510','$1.800','Destrancado'],
+ ['Anarchist Dominator','Muscle','Starfish Island','Último andar do estacionamento da Dynamics Fitness, de dia','','','Destrancado'],
+ ['Ocelot Bloodless Jugular','Sedã','Belville','Garagem ao lado de uma vila branca na Chastity Ave, norte','$10.615','$28.550','Clonador'],
+ ['Benefactor Nightlight Schafter','Sedã','Little Cuba','Canto do quintal da Casa Guardia','$9.350','$3.650','Destrancado'],
+ ['Sirius Holdout Sungrazer','Sedã','Ambrosia','Garagem da casa “anti-açúcar”, sudoeste','$4.620','$15.500','Destrancado'],
+ ['Declasse Ghosts Exposed Parkland','Sedã','Capri','Em frente a uma casa decorada de Halloween, sudeste','$3.135','$10.500','Destrancado'],
+ ['Pegassi Charred Toros','SUV/Picape','La Perle','Jardim da trap house, saindo da NW 10th Ave','$22.835','$8.950','Destrancado'],
+ ['Pegassi Lustrous Toros (dourado)','SUV/Picape','Casanova Island','Garagem de mansão (está na lista do Randy)','','','Clonador'],
+ ['Canis Gunrunner Kamacho','SUV/Picape','Balsero','Garagem sudeste do Leonida Carrier Warehouse (entre pela garagem oeste)','$16.140','$6.700','Destrancado'],
+ ['Vapid Cultivator Sandking','SUV/Picape','North Mariana','Entrada noroeste do galpão de maconha perto de Tola Bay','$16.095','$6.300','Destrancado'],
+ ['Vapid Truth & Justice Caracara','SUV/Picape','Port Gellhorn','Lado leste do June Warehouse (US-9 com Glenwood Ave)','$6.490','$5.550','Destrancado'],
+ ['Vapid Smuggler Caracara','SUV/Picape','Port Gellhorn','Lado leste da Brooks Boatworks, norte','$5.855','$5.550','Destrancado'],
+ ['Canis Nancy\'s Crawler','SUV/Picape','Moreau','Garagem ao lado de um trailer, costa oeste','$2.365','$2.350','Destrancado'],
+ ['Vapid Finns Reclaimer','SUV/Picape','Tallaloko','Na placa Finns Diner and Bait, Tallaloko Lake Rd','$2.165','$7.500','Trancado'],
+ ['Declasse Beach Candy Bobcat','SUV/Picape','Bobcat Key','Estacionamento da Bobcat Bight','$2.145','$2.150','Clonador'],
+ ['Karin Busted Cheater Rebel','SUV/Picape','Port Gellhorn','Jardim de um trailer na Ignatius Rd, oeste (aparece depois de algumas visitas)','$2.035','$6.750','Trancado'],
+ ['Declasse Flower Powered Rancher','SUV/Picape','Mount Kalaga','Celeiro Land of Plenty, Forest Mill Rd, leste do parque','$1.430','$1.400','Destrancado'],
+ ['Declasse Red Apple Orchard Rancher','SUV/Picape','Manifest Canyon','Entrada do pomar Farmer Scrumpy\'s, SR-73','$1.430','','Destrancado'],
+ ['Declasse Fruit Outlet Walton','SUV/Picape','Port Gellhorn','Entrada do Leonida Fruit Outlet, saindo da US-9','$970','','Destrancado'],
+ ['Vapid Beer Monster Marshall','Off-road/Utilitário','Frogswater','No telhado do bar Thrillbilly Mud Club, nordeste','','','Destrancado'],
+ ['BF Blood Moon Bandito','Off-road/Utilitário','Hamlet','Sob uma tenda, lado sudoeste da Boone Speedway','$1.650','$4.750','Destrancado'],
+ ['BF Sludge Wraith Injection','Off-road/Utilitário','Frogswater','Margem do rio em frente ao Thrillbilly Mud Club','$1.650','$4.650','Destrancado'],
+ ['Mer-Can Blast','Off-road/Utilitário','Capri','Sob o toldo no labirinto de milho, leste','$1.430','','Destrancado'],
+ ['Bravado Circles of Hell Youga','Off-road/Utilitário','Port Gellhorn','Em frente à casa Circles of Hell, Gellhorn Ave, norte','$3.190','$3.200','Destrancado'],
+ ['Bravado Elven Queen Youga','Off-road/Utilitário','Kelly County','Junto a uma cerca ao lado do Fort Acid, oeste','$3.190','$3.200','Destrancado'],
+ ['Bravado Tropic Dawn Youga','Off-road/Utilitário','Key Lento','Galpão de uma oficina de barcos, leste (abrir dispara alarme)','$3.190','$3.200','Destrancado'],
+ ['Bravado Third Eye Youga','Off-road/Utilitário','Grayson','Beira da SR-45 junto a um trailer, centro','$1.595','$5.400','Trancado'],
+ ['Declasse Truther Burrito','Off-road/Utilitário','Millport','Em frente à casa verde da Chestnut Dr, sul','$2.365','$2.400','Trancado'],
+ ['Declasse Bugstars Burrito','Off-road/Utilitário','Capri','Em frente a uma casa coberta por lona de dedetização, sudeste','$2.260','$2.400','Trancado'],
+ ['Vapid Shrimp and Save Shifter','Off-road/Utilitário','Key Lento','Em frente ao restaurante Shrimp and Save, centro','$2.145','','Trancado'],
+ ['Brute Cherry Popper Boxville','Off-road/Utilitário','Grassrivers','Em frente ao Cherry Popper Ice Cream (Sweetbay Rd com Seabell Ave)','','','Trancado'],
+ ['Vapid Brimstone Golfer','Off-road/Utilitário','Leaf Links','Garagem de mansão na Delamore Dr, sudeste (tem relógio ao lado)','','','Destrancado'],
+ ['Hauners Ridgway (tanque)','Off-road/Utilitário','Grassrivers','Na frente de um bunker secreto, noroeste do pântano','','','Destrancado'],
+ ['Western Searing Zombie Bobber','Moto/Bike','Belville','Térreo do laboratório de meta Farm Fix, Chastity Ave, norte','$9.625','$3.750','Destrancado'],
+ ['LCC Monarch Avarus','Moto/Bike','Belville','Galpão aberto atrás do The Thirsty Wolf, SR-27, norte','$5.390','$2.100','Destrancado'],
+ ['Western Magma Cliffhanger','Moto/Bike','Watson Bay','Ao lado de uma casa à beira d\'água na Sweetbay Rd, noroeste','$2.805','$9.400','Trancado'],
+ ['Nagasaki Hung Carbos RS','Moto/Bike','Belville','Pendurada numa árvore perto da ferrovia, noroeste','$2.640','$2.600','Destrancado'],
+ ['LCC Midnight Sun Avarus','Moto/Bike','Hamlet','Garagem dos fundos de uma casa no centro','$2.475','$7.000','Trancado'],
+ ['Maibatsu Tropical Manchez','Moto/Bike','Southside','Fundos da Krystal Inc. Electronics, SW 13th St (contêineres, desce pelo telhado)','$2.090','$800','Destrancado'],
+ ['Maibatsu MyWays Manchez','Moto/Bike','Moreau','Beira da ponte ferroviária entre Moreau e Lummox County','$935','$2.700','Destrancado'],
+ ['Maibatsu Speedy Boomazoom','Moto/Bike','Little Cuba','Garagem de uma casa vermelha na NW 3rd Ave com NW 3rd St','','','Destrancado'],
+ ['Del Perro Midsummer Erode','Moto/Bike','Bonanza','Na mão do Gigante de Bonanza, morro com floresta ao sul','','','Destrancado'],
+ ['Walter Ghost Cruiser','Moto/Bike','Port Gellhorn','Beira da I-404 no memorial de Connie Hamilton, sul','','','Destrancado'],
+ ['Tuff Immortal BMX','Moto/Bike','Hamlet','Na cerca e rampa da pista de BMX, norte','','','Destrancado'],
+ ['Airgator Dr Sheehan\'s Airboat','Barco/Aeronave','Pelican Valley','Ilha de pesquisa, sudoeste','','','Trancado'],
+ ['Airgator Naughty Boy Airboat','Barco/Aeronave','Buckskin Swamp','Fim de um píer junto a um acampamento, centro','','','Trancado'],
+ ['Seashark Westbound Azure','Barco/Aeronave','Pelican Valley','Atracado no pântano, noroeste','','','Destrancado'],
+ ['Nagasaki Rudolph Tao','Barco/Aeronave','Key Lento','Num reboque em frente a uma casa de praia na Sunset Dr (dê ré até a água)','','','Trancado'],
+ ['Lapwing Stolen Valor 300-H (helicóptero)','Barco/Aeronave','Bobcat Key','Pista de pouso, sudeste','','','Destrancado']
+].map((r,i)=>({id:'c'+i,name:r[0],cls:r[1],area:r[2],spot:r[3],sell:r[4],reg:r[5],acc:r[6]}));
+
+/* ---------- INSPIRAÇÕES REAIS ---------- */
+const CAR_MODEL=[['Emerus','McLaren Senna'],['Zorrusso','Italdesign Zerouno'],['Thrax','Bugatti Divo'],['Infernus','Lamborghini Diablo'],['Tempesta','Lamborghini Huracán'],
+ ['Itali RSX','Ferrari SF90 Stradale'],['Toros','Lamborghini Urus'],['Jugular','Jaguar XE SV Project 8'],['Gauntlet Hellfire','Dodge Challenger SRT Demon'],['Comet','Porsche 911'],
+ ['Coquette','Chevrolet Corvette'],['Hustler','Ford Coupe 1933'],['Akane','Chevrolet Sonic'],['Chino','Lincoln Continental / Chrysler Imperial'],['Phoenix','Pontiac Firebird'],
+ ['Dominator','Ford Mustang'],['Buccaneer','Ford Fairlane / Buick Riviera'],['Devanity','Cadillac Coupe de Ville 1959'],['Tulip','Chevrolet Chevelle Malibu / Oldsmobile Cutlass'],
+ ['Slamvan','Ford F-Series dos anos 50'],['Manana','Cadillac Eldorado / Buick LeSabre'],['Stallion','Oldsmobile Cutlass / Plymouth Barracuda'],['Yosemite','Chevrolet Silverado 1500 (1999–2002)'],
+ ['Ganado','Ford Ranchero / Mercury Cougar'],['Vamos','Chevrolet Nova'],['Schafter','Mercedes-Benz Classe S AMG'],['Sungrazer','Mercury Comet 1960–61'],['Parkland','Buick Estate Wagon 1971–76'],
+ ['Sandking','Ford Super Duty (4ª geração)'],['Rancher','Chevrolet K5 Blazer'],['Marshall','Ford Super Duty (4ª geração)'],['Blast','Polaris Ranger'],['Youga','Ford Econoline'],
+ ['Shifter','Ford Transit'],['Boxville','GMC Value-Van / Chevrolet Step-Van'],['Cliffhanger','Harley-Davidson XR-750'],['Erode','bicicleta Crestline RS 75/50'],['Airboat','airboat Diamondback']];
+const CAR_BRAND={Progen:'McLaren',Granforma:'Italdesign',Truffade:'Bugatti',Pegassi:'Lamborghini',Grotti:'Ferrari',Ocelot:'Jaguar',Pfister:'Porsche',Invetero:'Chevrolet Corvette',
+ Buckingham:'Rolls-Royce',Vapid:'Ford',Declasse:'Chevrolet',Bravado:'Dodge',Albany:'Cadillac',Dundreary:'Lincoln',Imponte:'Pontiac',Benefactor:'Mercedes-Benz',Sirius:'Mercury',
+ Canis:'Jeep',Karin:'Toyota',Maibatsu:'Mitsubishi',Western:'Harley-Davidson',BF:'Volkswagen',Seashark:'Yamaha WaveRunner',Nagasaki:'Honda',Classique:'Oldsmobile/Plymouth'};
+const WATCH_MODEL=[['Kaleidoscope','Rolex Cosmograph Daytona “Rainbow”'],['Orca','Rolex Cosmograph Daytona, mostrador preto'],['Midas','Rolex Day-Date cravejado'],
+ ['Bobby Ambrose','Rolex Daytona em ouro amarelo, mostrador verde'],['Crowex Ambassador','Rolex Datejust 31'],['Argonaut','Patek Philippe Nautilus 5711'],
+ ['Ashore (ouro branco)','Audemars Piguet Royal Oak Chronograph Baguette Sapphires']];
+const WATCH_BRAND={'Crowex':'Rolex','B&G':'Audemars Piguet Royal Oak'};
+function inspCar(n){const m=CAR_MODEL.find(x=>n.includes(x[0]));if(m)return{t:m[1],lv:'modelo'};const b=CAR_BRAND[n.split(' ')[0]];return b?{t:b,lv:'marca'}:null}
+function inspWatch(n){const m=WATCH_MODEL.find(x=>n.includes(x[0]));if(m)return{t:m[1],lv:'modelo'};const k=Object.keys(WATCH_BRAND).find(k=>n.startsWith(k));return k?{t:WATCH_BRAND[k],lv:'marca'}:null}
+function inspHtml(i){if(!i)return'<div class="sub insp">Inspiração real: ainda não identificada</div>';
+ return `<div class="sub insp">Inspiração real: <b>${esc(i.t)}</b> <span class="tag ${i.lv==='modelo'?'t-ch':'t-rep'}">${i.lv==='modelo'?'modelo':'só a marca'}</span></div>`}
+
+/* ---------- LOCAIS ---------- */
+const L = [
+ ['Kingpin Bowling','Port Gellhorn','Operação de gangue Kolt & Associates. Missão opcional Hit Kingpin Bowling (cap. 2).'],
+ ['Starlet Motel','Port Gellhorn','Sua casa no cap. 2. Pague a Linda e pegue cartas e revistas antes de Checking Out.'],
+ ['Hotel Marbelle abandonado','Crosstown','Sequência assombrada no andar de cima; cofre do térreo 955214.'],
+ ['Casa Guardia','Little Cuba','Relógio Crowex Ambassador e o sedã Nightlight Schafter no quintal.'],
+ ['Boone Speedway','Hamlet','Corridas; BF Blood Moon Bandito e o Thrax no reboque (com rastreador).'],
+ ['Thrillbilly Mud Club','Frogswater','Lama e o Beer Monster Marshall no telhado. Linha do Billy.'],
+ ['Three Sheets Liquor','Key Lento','Estoque do papagaio atrás da loja (~$2.400), só no cap. 1.'],
+ ['Rusty Anchor','Key Lento','Bar de Coming Home: a dança da Lucia e a briga com o Mattia.'],
+ ['Hog Stars Garage','Ambrosia','Garagem de motoqueiros; Devil\'s Rope Gauntlet pela claraboia.'],
+ ['Leonida Carrier Warehouse','Vice-Dale NW','Cofre 9256 com o Crowex Octane “Midas”.'],
+ ['Chatfield Storage & Logistics','Waxman Island','Contêiner com o Purple Drank Emerus, destrancado e sem rastreador.'],
+ ['Vice Museum of Art','Washington Beach','Pegassi Valiant Tempesta no pátio (clonador).'],
+ ['Breakwater Quarry','North Mariana','Contêineres com Caliente Picador e Royal Sanchez (abridor da Lucia, cap. 3).'],
+ ['Paradise Garage','Watson Bay','Garagem da Ultimate Edition com o ’67 Vapid Dominator Buggy (depois de Thrillbillies).']
+].map((r,i)=>({id:'l'+i,name:r[0],area:r[1],spot:r[2]}));
+
+W.forEach(w=>w.insp=inspWatch(w.name));C.forEach(c=>c.insp=inspCar(c.name));
+/* ---------- ESTADO ---------- */
+let S;
+try{S=JSON.parse($('#state').textContent)}catch(e){S={m:{},w:{},c:{},spoil:true,ts:0}}
+try{const loc=JSON.parse(localStorage.getItem('gta6guia')||'null');if(loc&&loc.ts>S.ts)S=loc}catch(e){}
+S.m=S.m||{};S.w=S.w||{};S.c=S.c||{};
+let art=null;
+if(window.claude&&claude.use)claude.use('artifact').then(a=>{art=a}).catch(()=>{});
+let pubT=null;
+function persist(){
+  S.ts=Date.now();
+  try{localStorage.setItem('gta6guia',JSON.stringify(S))}catch(e){}
+  const el=$('#saved');el.classList.add('on');setTimeout(()=>el.classList.remove('on'),900);
+  clearTimeout(pubT);pubT=setTimeout(publish,1800);
+}
+function publish(){
+  if(!art)return;
+  const d=TPL.cloneNode(true);
+  d.querySelectorAll('script:not([data-own])').forEach(s=>s.remove());
+  d.querySelector('#state').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
+  art.publish('<!DOCTYPE html>\n'+d.outerHTML).catch(()=>{});
+}
+
+/* ---------- MISSÕES UI ---------- */
+const ALL=[];CH.forEach(c=>c.m.forEach(n=>ALL.push({n,c:c.n})));
+const mk=(c,n)=>c+':'+n;
+function nextMain(){return ALL.find(x=>!S.m[mk(x.c,x.n)])}
+let curCh=(nextMain()||{c:5}).c;
+function tagHtml(n){const t=TIP[n];if(!t||!t[0])return'';const g=TAGS[t[0]];return `<span class="tag ${g[0]}">${g[1]}</span>`}
+function renderChaps(){
+  $('#chaps').innerHTML=CH.map(c=>{const d=c.m.filter(n=>S.m[mk(c.n,n)]).length;
+    return `<button data-c="${c.n}" class="${c.n===curCh?'on':''}" aria-pressed="${c.n===curCh}">Cap. ${c.n}<small>${d}/${c.m.length}</small></button>`}).join('');
+}
+function renderChapter(){
+  const c=CH[curCh-1],nx=nextMain();
+  const nxIdx=nx?ALL.indexOf(nx):ALL.length;
+  const li=(n,i,opt)=>{
+    const k=mk(c.n,n),done=!!S.m[k],gi=opt?-1:ALL.findIndex(x=>x.c===c.n&&x.n===n);
+    const hide=S.spoil&&!opt&&!done&&gi>nxIdx+2;
+    const t=TIP[n];
+    return `<li class="${nx&&nx.c===c.n&&nx.n===n?'next':''}"><label><input type="checkbox" data-k="${esc(k)}" ${done?'checked':''}>
+      <span>${opt?'':`<span class="num">${gi+1}.</span>`}${hide?'<span class="hiddenm">Missão oculta (sem spoiler)</span>':`<span class="n">${esc(n)}</span>${tagHtml(n)}${t&&t[1]?`<span class="tip">${esc(t[1])}</span>`:''}`}</span></label></li>`};
+  $('#chapbody').innerHTML=`
+   <div class="card"><h3>Capítulo ${c.n}: ${esc(c.t)}</h3>
+   <p class="note" style="margin:4px 0 0">Região principal: ${esc(c.where)}${c.pnr?` · Ponto sem volta: <b>${esc(c.pnr)}</b>`:''}</p></div>
+   <div class="dd"><div class="card do"><h3>Faça</h3><ul>${c.doo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <div class="card dont"><h3>Evite</h3><ul>${c.dont.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+   <div class="card"><h3>Missões principais</h3><ul class="ms">${c.m.map((n,i)=>li(n,i,false)).join('')}</ul></div>
+   ${c.opt.length?`<div class="card"><h3>Opcionais</h3><ul class="ms">${c.opt.map((n,i)=>li(n,i,true)).join('')}</ul></div>`:''}`;
+}
+function renderNow(){
+  const nx=nextMain(),dm=ALL.filter(x=>S.m[mk(x.c,x.n)]).length;
+  const dw=W.filter(w=>S.w[w.id]).length,dc=C.filter(c=>S.c[c.id]).length;
+  const pct=(a,b)=>Math.round(a/b*100);
+  $('#now').innerHTML=`${S.pct!=null?`<span class="note" style="color:#5a2a50;float:right">${esc(S.pct)}% no jogo</span>`:''}${nx?`<span class="note" style="color:#5a2a50">Você está no capítulo ${nx.c} · próxima missão</span><b>${esc(nx.n)}</b>`:'<b>História concluída</b>'}
+   <div class="meters"><div class="meter">Missões ${dm}/${ALL.length}<div class="bar"><i style="width:${pct(dm,ALL.length)}%"></i></div></div>
+   <div class="meter">Relógios ${dw}/34<div class="bar"><i style="width:${pct(dw,34)}%"></i></div></div>
+   <div class="meter">Carros ${dc}/${C.length}<div class="bar"><i style="width:${pct(dc,C.length)}%"></i></div></div></div>
+   <button class="link" id="reconf">Ajustar onde estou</button>`;
+  $('#now').hidden=!S.setup;
+  $('#wprog').textContent=`${dw} de 34 relógios${dw>=20?' · os dois cheats liberados':dw>=10?' · “Avançar o tempo” liberado · faltam '+(20-dw)+' para o próximo':' · faltam '+(10-dw)+' para o 1º cheat'}`;
+  $('#wbar').style.width=pct(dw,34)+'%';
+  $('#spoil').setAttribute('aria-pressed',S.spoil);
+}
+$('#chaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curCh=+b.dataset.c;renderChaps();renderChapter()});
+$('#chapbody').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;
+  if(e.target.checked)S.m[k]=1;else delete S.m[k];persist();renderChaps();renderChapter();renderNow()});
+$('#spoil').addEventListener('click',()=>{S.spoil=!S.spoil;persist();renderChapter();renderNow()});
+
+/* ---------- LISTAS ---------- */
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function ownBtn(kind,id,on,lab){return `<button class="own" data-kind="${kind}" data-id="${id}" aria-pressed="${on}">${on?lab[0]:lab[1]}</button>`}
+function renderCars(){
+  const q=norm($('#cq').value),cl=$('#cc').value,o=$('#co').value;
+  const r=C.filter(c=>(!q||norm(c.name+' '+c.area+' '+c.spot+' '+(c.insp?c.insp.t:'')).includes(q))&&(!cl||c.cls===cl)&&(o===''||(!!S.c[c.id])===(o==='1')));
+  $('#ccount').textContent=`${r.length} de ${C.length} veículos`;
+  $('#clist').innerHTML=r.map(c=>`<li><div class="info"><div class="nm">${esc(c.name)}</div>
+    <div class="sub">${esc(c.cls)} · <b>${esc(c.area)}</b> · ${esc(c.spot)}</div>
+    <div class="sub">${c.sell?`Venda <span class="money">${esc(c.sell)}</span>`:''}${c.reg?` · Registro <span class="money">${esc(c.reg)}</span>`:''}${c.acc?` · ${esc(c.acc)}`:''}</div>${inspHtml(c.insp)}</div>
+    ${ownBtn('c',c.id,!!S.c[c.id],['Tenho','Marcar'])}</li>`).join('')||'<li class="note">Nada encontrado.</li>';
+}
+function renderWatches(){
+  const q=norm($('#wq').value),o=$('#wo').value;
+  const r=W.filter(w=>(!q||norm(w.name+' '+w.area+' '+w.spot+' '+(w.insp?w.insp.t:'')).includes(q))&&(o===''||(!!S.w[w.id])===(o==='1')));
+  $('#wlist').innerHTML=r.map(w=>`<li><div class="info"><div class="nm">${esc(w.name)}<span class="tag ${w.conf?'t-ok':'t-rep'}">${w.conf?'confirmado':'relatado'}</span></div>
+    <div class="sub"><b>${esc(w.area)}</b> · ${esc(w.spot)}</div>${inspHtml(w.insp)}</div>${ownBtn('w',w.id,!!S.w[w.id],['Peguei','Marcar'])}</li>`).join('')||'<li class="note">Nada encontrado.</li>';
+}
+$('#cc').innerHTML='<option value="">Todas as classes</option>'+[...new Set(C.map(c=>c.cls))].map(c=>`<option>${esc(c)}</option>`).join('');
+['cq','cc','co'].forEach(i=>$('#'+i).addEventListener('input',renderCars));
+['wq','wo'].forEach(i=>$('#'+i).addEventListener('input',renderWatches));
+document.addEventListener('click',e=>{const b=e.target.closest('.own');if(!b)return;
+  const st=b.dataset.kind==='c'?S.c:S.w,id=b.dataset.id;if(st[id])delete st[id];else st[id]=1;
+  persist();renderNow();renderCars();renderWatches();renderMap();if(selId===id)showDet(id)});
+
+/* ---------- MAPA ---------- */
+const MF={w:true,c:true,l:true};
+const COL={w:'var(--gold)',c:'var(--pink)',l:'var(--teal)'};
+function hash(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return h}
+function pos(it){const a=A[it.area]||[826,1130],h=hash(it.id+it.name);return[a[0]+((h&15)-7.5)*2.6,a[1]+(((h>>4)&15)-7.5)*2.6]}
+const ITEMS=[...W.map(x=>({...x,k:'w'})),...C.map(x=>({...x,k:'c'})),...L.map(x=>({...x,k:'l'}))];
+const MS=ALL.map((x,i)=>({id:'m'+i,name:x.n,area:'',k:'m',spot:'Missão principal · capítulo '+x.c,c:x.c}));
+const CX=[55,225,397,568,740,911,1083,1255,1426,1597],RY=[55,185,355,527,698,870,1042,1213,1385,1557,1728,1900,2071,2205];
+function cell(x,y){let c=CX.findIndex((v,i)=>x>=v&&x<CX[i+1]),r=RY.findIndex((v,i)=>y>=v&&y<RY[i+1]);return (r<0?'?':'ABCDEFGHIJKLM'[r])+(c<0?'?':c+1)}
+const poly=(pts,cls)=>`<path class="${cls}" d="M${pts.map(p=>p.join(' ')).join(' L')}Z"/>`;
+const ISL=[
+ [[620,440],[690,350],[760,300],[850,288],[905,318],[960,302],[1005,305],[1050,355],[1100,415],[1135,470],[1150,520],[1200,545],[1232,600],[1252,660],[1262,722],[1300,780],[1322,850],[1300,882],[1250,900],[1230,960],[1250,1000],[1222,1058],[1202,1100],[1230,1150],[1242,1210],[1250,1250],[1180,1300],[1150,1360],[1140,1420],[1122,1470],[1092,1520],[1102,1560],[1150,1580],[1132,1620],[1082,1650],[1040,1680],[982,1700],[962,1750],[902,1790],[842,1780],[800,1730],[760,1692],[700,1690],[640,1670],[600,1620],[580,1560],[560,1500],[540,1440],[520,1390],[480,1340],[470,1290],[430,1240],[420,1180],[432,1130],[480,1100],[470,1060],[430,1000],[420,940],[440,900],[470,860],[480,780],[520,720],[540,670],[560,620],[590,560],[610,500]],
+ [[1362,950],[1422,946],[1460,1030],[1475,1150],[1462,1268],[1420,1262],[1396,1150],[1372,1050]],
+ [[1060,1690],[1090,1700],[1030,1790],[970,1860],[920,1920],[880,1935],[900,1890],[960,1820],[1020,1740]],
+ [[400,1850],[480,1835],[560,1880],[560,1960],[500,1990],[420,1985],[390,1930]],
+ [[700,1985],[790,1980],[800,2010],[740,2030],[690,2010]],
+ [[360,650],[440,640],[480,670],[460,700],[380,705]],
+ [[1290,1240],[1380,1255],[1375,1278],[1300,1270]],[[1230,1380],[1300,1370],[1335,1400],[1300,1425],[1240,1420]],[[1390,1325],[1440,1330],[1450,1370],[1400,1375]],
+ [[925,240],[985,245],[975,268],[930,265]],[[1020,295],[1080,300],[1085,345],[1030,340]],[[565,340],[650,345],[650,375],[580,380]],
+ [[300,590],[460,560],[470,585],[320,620]],[[270,1150],[320,1140],[340,1280],[290,1290]],[[190,880],[230,875],[235,990],[200,995]],[[240,960],[300,965],[305,1040],[245,1035]],
+ [[385,845],[440,840],[445,900],[392,905]],[[1268,555],[1292,552],[1290,650],[1270,652]],[[320,1860],[360,1855],[370,1930],[330,1940]],
+ [[1225,920],[1300,915],[1320,960],[1250,975]],[[1300,1040],[1340,1040],[1340,1060],[1300,1062]],[[1250,1080],[1300,1080],[1300,1100],[1250,1100]],[[1270,1150],[1320,1150],[1320,1175],[1272,1175]],[[1250,1195],[1300,1195],[1300,1215],[1250,1215]]
+];
+const SHAPE=`${ISL.map((p,i)=>poly(p,'land')).join('')}
+<ellipse class="lake" cx="998" cy="708" rx="72" ry="66"/><ellipse class="lake" cx="1042" cy="462" rx="18" ry="14"/>
+<path class="swamp" d="M600 1250 Q720 1240 850 1300 Q930 1380 1000 1470 Q1000 1600 960 1720 Q860 1760 760 1690 Q640 1660 590 1560 Q560 1400 600 1250Z"/>
+<path class="hill" d="M620 470 Q760 420 940 470 Q980 560 900 640 Q760 680 640 640 Q600 560 620 470Z"/>
+<g class="roads">
+ <path d="M470 690 Q520 760 530 850 Q540 980 540 1110 Q620 1160 826 1180 Q960 1180 1100 1180"/>
+ <path d="M920 600 Q915 760 906 890 Q906 1050 906 1160 Q980 1300 1015 1495 Q990 1620 1027 1760"/>
+ <path d="M1190 650 Q1235 860 1160 1000 Q1120 1095 1100 1200 Q1070 1360 1060 1500"/>
+ <path d="M1145 1560 Q1080 1660 1027 1760 Q980 1830 940 1880 Q880 1950 815 1965 Q700 1975 625 1970 Q560 1960 500 1950"/>
+ <path d="M690 615 Q800 590 940 600 Q1020 580 1100 560"/>
+ <path d="M695 1015 Q600 1110 520 1210 Q600 1300 660 1375 Q780 1420 900 1440"/>
+</g>
+<g class="grid">${CX.slice(1,-1).map(x=>`<line x1="${x}" y1="55" x2="${x}" y2="2205"/>`).join('')}${RY.slice(1,-1).map(y=>`<line x1="55" y1="${y}" x2="1597" y2="${y}"/>`).join('')}</g>`;
+const LABS=[['LUMMOX COUNTY',700,470],['KELLY COUNTY',590,905],['LEONARD COUNTY',1020,830],['MARIANA COUNTY',545,1665],['VICE-DALE COUNTY',1050,1310],
+ ['Mount Kalaga',740,530],['Ambrosia',880,795],['Lake Leonida',960,712],['Port Gellhorn',440,820],['Grassrivers',700,1515],['VICE CITY',1040,1190],['VICE BEACH',1330,1112],['Key Lento',900,1900],['Capri',440,1205],['Hamlet',880,1565],['Draper Island',350,690],
+ ['Golfo de Leonida',150,1450],['Oceano Atlântico',1380,720],['Catalan Bay',1340,1310]];
+const RDS=[['I-404',540,860],['I-404',830,1190],['35',910,890],['35',1010,1500],['I-97',1236,860],['I-97',1070,1360],['1A',1027,1760],['1A',815,1965],['I-297',940,605],['183',695,1015],['82',660,1375]];
+let VB=[55,55,1542,2150],selId=null,hl=null;
+function setVB(){$('#map').setAttribute('viewBox',VB.join(' '))}
+function mapMatches(){
+  const q=norm($('#mq').value);
+  let r=ITEMS.filter(i=>MF[i.k]&&(!q||norm(i.name+' '+i.area+' '+i.spot+' '+(i.insp?i.insp.t:'')).includes(q)));
+  if(q){r=r.concat(MS.filter(m=>norm(m.name).includes(q)));
+    r=Object.entries({...A,...P}).filter(([n])=>norm(n).includes(q)).map(([n,p])=>({id:'r:'+n,name:n,area:'',k:'r',spot:'Região / bairro do mapa',p})).concat(r)}
+  return r;
+}
+function got(i){return i.k==='w'?!!S.w[i.id]:i.k==='c'?!!S.c[i.id]:false}
+function renderMap(){
+  const r=mapMatches(),pins=r.filter(i=>i.k!=='m');
+  const z=Math.max(.25,VB[2]/1542),K=2.2*z,close=z<.55;
+  $('#map').innerHTML=SHAPE+(close?CX.slice(0,-1).map((x,i)=>`<text class="glab" x="${x+6*K}" y="${VB[1]+12*K}" font-size="${(9*K).toFixed(1)}">${i+1}</text>`).join('')+RY.slice(0,-1).map((y,i)=>`<text class="glab" x="${VB[0]+4*K}" y="${y+14*K}" font-size="${(9*K).toFixed(1)}">${'ABCDEFGHIJKLM'[i]}</text>`).join(''):
+    CX.slice(0,-1).map((x,i)=>`<text class="glab" x="${(x+CX[i+1])/2}" y="48" font-size="22" text-anchor="middle">${i+1}</text>`).join('')+RY.slice(0,-1).map((y,i)=>`<text class="glab" x="62" y="${(y+RY[i+1])/2+8}" font-size="22">${'ABCDEFGHIJKLM'[i]}</text>`).join(''))
+   +LABS.map(t=>`<text class="rlab${/^[A-Z -]+$/.test(t[0])?' big':''}" x="${t[1]}" y="${t[2]}" font-size="${((/^[A-Z -]+$/.test(t[0])?13:10)*K).toFixed(1)}">${esc(t[0])}</text>`).join('')
+   +RDS.map(t=>`<g class="shield"><rect x="${t[1]-10*K}" y="${t[2]-7*K}" width="${20*K}" height="${12*K}" rx="${3*K}"/><text x="${t[1]}" y="${t[2]+2.5*K}" font-size="${(7*K).toFixed(1)}" text-anchor="middle">${t[0]}</text></g>`).join('')
+   +(close?Object.entries({...A,...P}).filter(([n])=>!/County$/.test(n)).map(([n,p])=>`<text class="rlab small" x="${p[0]}" y="${p[1]+12*K}" text-anchor="middle" font-size="${(9*K).toFixed(1)}">${esc(n)}</text>`).join(''):'')
+   +(hl?`<circle cx="${hl[0]}" cy="${hl[1]}" r="${16*K}" fill="none" stroke="var(--pink)" stroke-width="${3*K}"/>`:'')
+   +pins.map(i=>{const[x,y]=pos(i);return `<g class="pin${got(i)?' got':''}${selId===i.id?' sel':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${esc(i.name)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(6*K).toFixed(2)}" fill="${got(i)?'#999':COL[i.k]}" stroke-width="${(1.6*K).toFixed(2)}"/></g>`}).join('');
+  $('#mcount').textContent=`(${r.length})`;
+  $('#mlist').innerHTML=r.slice(0,80).map(i=>{const c=i.k==='r'?cell(...i.p):i.k!=='m'?cell(...(A[i.area]||[0,0])):'';return `<li><div class="info"><div class="nm">${esc(i.name)}${c&&!c.includes('?')?`<span class="tag t-rep">${c}</span>`:''}</div><div class="sub">${i.k==='r'?'Lugar':i.k==='m'?'Missão':i.k==='w'?'Relógio':i.k==='c'?'Carro':'Local'}${i.area?` · <b>${esc(i.area)}</b>`:''} · ${esc(i.spot)}</div></div>
+   ${i.k==='r'?`<button class="own" data-reg="${esc(i.name)}">Centralizar</button>`:i.k==='m'?`<button class="own" data-go="${i.c}">Ver</button>`:`<button class="own" data-show="${i.id}">No mapa</button>`}</li>`}).join('')||'<li class="note">Nada encontrado.</li>';
+}
+function showDet(id){
+  const i=ITEMS.find(x=>x.id===id);if(!i)return;selId=id;
+  const d=$('#det');d.hidden=false;
+  d.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><b>${esc(i.name)}</b> <span class="tag t-rep">${cell(...(A[i.area]||[0,0]))}</span><div class="sub note">${esc(i.area)} · ${esc(i.spot)}</div>
+   ${i.k!=='l'?inspHtml(i.insp):''}${i.k==='c'&&(i.sell||i.reg)?`<div class="note">${i.sell?'Venda '+esc(i.sell):''}${i.reg?' · Registro '+esc(i.reg):''}${i.acc?' · '+esc(i.acc):''}</div>`:''}</div>
+   <button id="dx" aria-label="Fechar" style="flex:none">✕</button></div>
+   <span class="note" style="display:inline-block;margin-top:6px">Ponto exato:</span> <a class="note" style="color:var(--teal)" href="${i.k==='w'?'https://www.gtabase.com/gta-6/map/?feature=luxury-watch':'https://www.gtabase.com/gta-6/map/'}" target="_blank" rel="noopener">GTABase ↗</a> · <a class="note" style="color:var(--teal)" href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener">Map Genie ↗</a>
+   ${i.k!=='l'?`<div style="margin-top:8px">${ownBtn(i.k,i.id,got(i),i.k==='c'?['Tenho','Marcar como meu']:['Peguei','Marcar como pego'])}</div>`:''}`;
+  renderMap();
+}
+$('#map').addEventListener('click',e=>{const g=e.target.closest('.pin');if(g&&!moved)showDet(g.dataset.id)});
+$('#map').addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showDet(g.dataset.id)}});
+$('#det').addEventListener('click',e=>{if(e.target.id==='dx'){$('#det').hidden=true;selId=null;renderMap()}});
+$('#mlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.reg){const p=A[b.dataset.reg]||P[b.dataset.reg];hl=p;VB=[p[0]-200,p[1]-279,400,558];setVB();renderMap();$('#mapwrap').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(b.dataset.go){curCh=+b.dataset.go;location.hash='missoes';renderChaps();renderChapter();return}
+  if(b.dataset.show){const i=ITEMS.find(x=>x.id===b.dataset.show);const[x,y]=pos(i);hl=null;VB=[x-200,y-279,400,558];setVB();showDet(i.id);$('#mapwrap').scrollIntoView({behavior:'smooth',block:'center'})}});
+$('#mq').addEventListener('input',renderMap);
+$('#mf').innerHTML=[['w','Relógios'],['c','Carros'],['l','Locais']].map(f=>`<button class="chip" data-f="${f[0]}" aria-pressed="true">${f[1]}</button>`).join('');
+$('#mf').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;MF[b.dataset.f]=!MF[b.dataset.f];b.setAttribute('aria-pressed',MF[b.dataset.f]);renderMap()});
+function zoom(f,cx,cy){const nw=Math.min(1542,Math.max(120,VB[2]*f)),nh=nw*2150/1542;cx=cx??VB[0]+VB[2]/2;cy=cy??VB[1]+VB[3]/2;VB=[cx-(cx-VB[0])*nw/VB[2],cy-(cy-VB[1])*nh/VB[3],nw,nh];setVB();renderMap()}
+$('#zin').onclick=()=>zoom(.65);$('#zout').onclick=()=>zoom(1/.65);$('#zre').onclick=()=>{hl=null;VB=[55,55,1542,2150];setVB();renderMap()};
+const svg=$('#map');let drag=null,moved=false;const pts=new Map();
+function toSvg(px,py){const r=svg.getBoundingClientRect(),s=Math.max(VB[2]/r.width,VB[3]/r.height);return[VB[0]+(px-r.left-(r.width-VB[2]/s)/2)*s,VB[1]+(py-r.top-(r.height-VB[3]/s)/2)*s,s]}
+svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);moved=false;drag={x:e.clientX,y:e.clientY,vb:[...VB],d:null}});
+svg.addEventListener('pointermove',e=>{if(!drag||!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(drag.d){const[cx,cy]=toSvg((a[0]+b[0])/2,(a[1]+b[1])/2);const f=drag.d/d;if(Math.abs(f-1)>.02){zoom(f,cx,cy);drag.d=d}}else drag.d=d;moved=true;return}
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(!moved)return;
+  const s=toSvg(0,0)[2];VB=[drag.vb[0]-dx*s,drag.vb[1]-dy*s,VB[2],VB[3]];setVB()});
+const up=e=>{pts.delete(e.pointerId);if(pts.size===0){drag=null;setTimeout(()=>moved=false,0)}};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('wheel',e=>{e.preventDefault();const[cx,cy]=toSvg(e.clientX,e.clientY);zoom(e.deltaY>0?1.15:.87,cx,cy)},{passive:false});
+
+/* ---------- CONFIGURAÇÃO INICIAL ---------- */
+let sc=null;
+function renderSetup(){
+  const box=$('#setup');box.hidden=S.setup;if(S.setup)return;
+  const ch=sc?CH[sc-1]:null;
+  box.innerHTML=`<h3>Onde você está no jogo?</h3>
+   <p class="note" style="color:#5a2a50;margin:0">Abra o menu de pausa e veja o capítulo atual no menu História. Marco tudo o que vem antes como feito.</p>
+   <label>Capítulo atual</label>
+   <div class="chap">${CH.map(c=>`<button data-sc="${c.n}" class="${sc===c.n?'on':''}" aria-pressed="${sc===c.n}">Cap. ${c.n}</button>`).join('')}</div>
+   <button class="link" data-sc="0">Ainda não comecei</button> · <button class="link" data-sc="9">Já zerei a história</button>
+   ${ch?`<label for="slast">Última missão principal que você concluiu</label>
+   <select id="slast"><option value="-1">Nenhuma deste capítulo ainda</option>${ch.m.map((n,i)=>`<option value="${i}">${i+1}. ${esc(n)}</option>`).join('')}</select>`:''}
+   <label for="spct">% de conclusão do jogo (opcional, aparece nas Estatísticas)</label>
+   <input type="text" id="spct" inputmode="decimal" autocomplete="off" placeholder="ex.: 23,5" value="${S.pct??''}">
+   <button class="go" id="sgo" ${sc===null?'disabled':''}>${sc===null?'Escolha o capítulo':'Começar'}</button>
+   ${S.ts?'<button class="link" id="scancel">Cancelar</button>':''}`;
+}
+function applySetup(){
+  const last=sc>=1&&sc<=5?+($('#slast')?.value??-1):-1;
+  S.m={};
+  CH.forEach(c=>c.m.forEach((n,i)=>{if(sc===9||c.n<sc||(c.n===sc&&i<=last))S.m[mk(c.n,n)]=1}));
+  const p=parseFloat(String($('#spct').value).replace(',','.'));S.pct=isNaN(p)?null:Math.min(100,Math.max(0,p));
+  S.setup=true;curCh=(nextMain()||{c:5}).c;persist();
+  renderSetup();renderChaps();renderChapter();renderNow();location.hash='missoes';
+}
+$('#setup').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.sc!==undefined){const p=$('#spct').value;sc=+b.dataset.sc;if(sc===0){sc=1;renderSetup();$('#spct').value=p;$('#slast').value='-1';return}renderSetup();$('#spct').value=p;return}
+  if(b.id==='sgo')applySetup();
+  if(b.id==='scancel'){S.setup=true;renderSetup();renderNow()}});
+$('#now').addEventListener('click',e=>{if(e.target.id==='reconf'){S.setup=false;const nx=nextMain();sc=nx?nx.c:9;renderSetup();renderNow();
+  if(nx&&$('#slast')){const i=CH[nx.c-1].m.indexOf(nx.n);$('#slast').value=String(i-1)}$('#setup').scrollIntoView({block:'start'})}});
+
+/* ---------- ROTAS ---------- */
+const VIEWS=['missoes','mapa','carros','relogios'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'missoes';
+  VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
+  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='mapa')renderMap();}
+addEventListener('hashchange',route);
+renderSetup();renderChaps();renderChapter();renderNow();renderCars();renderWatches();renderMap();route();
+}
+</script>
+</body>
+</html>
