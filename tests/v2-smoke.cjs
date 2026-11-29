@@ -61,12 +61,15 @@ const target=process.argv[2],server=target?null:http.createServer((req,res)=>{tr
   await page.getByRole('button',{name:'Abrir comparador',exact:true}).first().waitFor();
   await page.screenshot({path:'preview-recommendations-'+(isWebKit?'webkit':'chromium')+'.png',fullPage:true});
   await go('missoes');
-  await page.getByRole('checkbox',{name:"Get Shirley's Rum"}).check();
+  await page.getByRole('checkbox',{name:'Pegue o rum da Shirley'}).check();
   await page.getByLabel('Progresso total no jogo (%)').fill('61');
   const missionSearch=page.getByRole('searchbox',{name:'Nome da missão principal'});
   await missionSearch.fill('another life');
-  await page.getByRole('button',{name:'Another Life Cap. 4'}).click();
-  await page.getByText(/missão 2 de .*Another Life|Capítulo 4.*missão 2 de/).waitFor();
+  const missionResult=page.getByRole('button',{name:'Em outra vida Cap. 4'});
+  await missionResult.waitFor();
+  await missionSearch.fill('em outra vida');
+  await missionResult.click();
+  await page.getByText(/Capítulo 4.*missão 2 de/).waitFor();
   await page.getByRole('button',{name:'Aplicar progresso'}).click();
   const campaign=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('gta6guia')));
   let progress=await campaign();
