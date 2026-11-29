@@ -1,4 +1,5 @@
 import React,{useState} from 'react';
+import './atlas-visual.css';
 import data from '../data/atlas-visual-references.json';
 import '../src/visual-evidence.js';
 import type {AtlasRow} from './types';
