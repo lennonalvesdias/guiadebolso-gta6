@@ -81,3 +81,7 @@ A nova entrada de produção é `app/index.html`, compilada com Vite para `dist/
 ## Knowledge Automation
 
 Workflow `knowledge.yml` executa segundas e quintas às 09:17 UTC ou manualmente, consulta revisão SHA do Open GTA 6 Map, compara por ID estável, gera relatório e patch, bloqueia remoções, deslocamentos relevantes, taxonomia divergente e linhas inválidas. Mudanças sem bloqueio geram PR draft; nenhuma publicação automática. O token padrão pode não ter permissão de criar PR e eventos originados por ele não disparam CI: habilite criação de PR por Actions e configure secret `KNOWLEDGE_PR_TOKEN` (token dedicado de acesso mínimo) para disparar CI, ou aplique/revise o patch manualmente. GTABase e PowerPyx seguem revisão manual; não há scraping automatizado desses sites. `node scripts/knowledge-review.cjs [SHA] [--apply]` executa localmente. Nunca remova o progresso do usuário ao importar uma base.
+
+## Smart Recommendation Engine
+
+Motor local-first puro em `src/recommend.js`: prioriza conteúdo perdível, próxima missão, veículos com ranking por objetivo e requisitos de entrada/registro/orçamento, e pontos não visitados na região informada. Não usa dinheiro da reserva, não estima métricas desconhecidas nem garante spawn. Tela `#recomendacoes` recebe contexto de Game Mode, exige autorização para catálogos futuros, apresenta justificativas e links, e não modifica progresso. Preferências/favoritos e garagem registrada entram como filtros. Sem IA ou backend.
