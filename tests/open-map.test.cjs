@@ -1,0 +1,7 @@
+const test=require('node:test'),assert=require('node:assert/strict'),adapter=require('../src/open-map.js');
+require('../data/open-map-meta.js');for(let i=0;i<8;i++)require('../data/open-map-'+i+'.js');
+const {meta,rows}=globalThis.OpenMapSnapshot;
+test('snapshot schema, stable IDs and bounds',()=>{assert.equal(adapter.validate(meta,rows),rows);assert.ok(rows.length>1000);assert.equal(new Set(rows.map(adapter.id)).size,rows.length)});
+test('filters, progress and exact source links',()=>{const r=rows[0],id=adapter.id(r);assert.deepEqual(adapter.filter(rows,{favorites:[id],onlyFavorites:true}),[r]);assert.equal(adapter.filter([r],{visited:[id],hideVisited:true}).length,0);assert.ok(adapter.url(r).includes('?id='));assert.ok(adapter.filter(rows,{kind:r[1]}).every(x=>x[1]===r[1]))});
+test('cross-dataset aliases and distinct nearby points',()=>{const categories={kinds:[{key:'shop',name:'Shop',group:'Places'}]},a={id:'a',kind:'shop',name:'A',x:1,y:1},b={id:'b',kind:'shop',name:'B',x:1,y:1};const s=adapter.normalize([a,b],[{...a,id:'alias',same_as:'a'},{...a,id:'copy'},{...a,id:'far',x:9}],categories,'a'.repeat(40));assert.equal(s.rows.length,3);assert.equal(s.meta.report.aliases,1);assert.equal(s.meta.report.duplicates,1);adapter.validate(s.meta,s.rows)});
+test('nearest excludes origin and returns five',()=>{const p=adapter.nearest(rows[0],rows);assert.equal(p.length,5);assert.ok(p.every(r=>r.row[0]!==rows[0][0]&&r.distance>=0))});
