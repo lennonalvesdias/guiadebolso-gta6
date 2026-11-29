@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "open-map",
+      "url": "https://github.com/fbritoferreira/gta6",
+      "license": "CC BY 4.0",
+      "mode": "automated-pinned-json",
+      "domains": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "gtabase",
+      "url": "https://www.gtabase.com/gta-6/vehicles/",
+      "mode": "manual-review",
+      "domains": [
+        "vehicles",
+        "economy"
+      ]
+    },
+    {
+      "id": "powerpyx",
+      "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/",
+      "mode": "manual-review",
+      "domains": [
+        "campaign",
+        "equipment",
+        "decisions"
+      ]
+    }
+  ]
+}

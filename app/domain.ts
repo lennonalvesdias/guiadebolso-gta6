@@ -14,3 +14,5 @@ export const pointId=(r:AtlasRow)=>'open-map:'+r[0];
 export const metric=(v:Vehicle,k:string)=>typeof v[k]==='number'&&Number.isFinite(v[k])?v[k] as number:null;
 export function rank(rows:Vehicle[],k:string){return rows.filter(v=>metric(v,k)!==null).slice().sort((a,b)=>(k==='registration'?1:-1)*((metric(a,k)??0)-(metric(b,k)??0))||a.id.localeCompare(b.id))}
 export function plan(origin:AtlasRow|undefined,rows:AtlasRow[],limit=5){if(!origin)return [];const left=rows.filter(r=>r[0]!==origin[0]).slice(),result:AtlasRow[]=[];let p=origin;while(left.length&&result.length<limit){let best=0,d=Infinity;for(let i=0;i<left.length;i++){const x=Math.hypot(left[i][4]-p[4],left[i][5]-p[5]);if(x<d){d=x;best=i}}p=left.splice(best,1)[0];result.push(p)}return result}
+
+export const atlasStats=raw.atlasStats;

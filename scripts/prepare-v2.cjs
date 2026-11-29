@@ -10,7 +10,7 @@ require('../data/open-map-meta.js');for(let i=0;i<8;i++)require('../data/open-ma
 const snapshot=globalThis.OpenMapSnapshot;atlas.validate(snapshot.meta,snapshot.rows);
 const dir=path.join(root,'app','generated');fs.mkdirSync(dir,{recursive:true});
 const write=(name,data)=>fs.writeFileSync(path.join(dir,name),JSON.stringify(data));
-write('campaign.json',{chapters:extract('CH'),cars:extract('C'),watches:extract('W'),vehicles:intel.vehicles,rules:intel.rules,windows:intel.windows});
+write('campaign.json',{chapters:extract('CH'),cars:extract('C'),watches:extract('W'),vehicles:intel.vehicles,rules:intel.rules,windows:intel.windows,atlasStats:{points:snapshot.rows.length,categories:new Set(snapshot.rows.map(r=>r[1])).size}});
 write('atlas.json',snapshot);
 const pub=path.join(root,'app','public');fs.mkdirSync(pub,{recursive:true});
 fs.copyFileSync(path.join(root,'index.html'),path.join(pub,'legacy.html'));
