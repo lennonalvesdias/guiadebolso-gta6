@@ -27,13 +27,13 @@ function recommend({player,campaign,vehicles,atlas=[],categories=[],goal='story'
   vehicleResults.sort((a,b)=>b.priority-a.priority||Number(b.wished)-Number(a.wished)||b.score-a.score||a.id.localeCompare(b.id));
   if(cash===null)add({id:'cash',kind:'setup',priority:85,title:'Informe seu saldo disponível',reason:'Sem saldo não é possível confirmar capacidade de registro.',route:'economia',status:'unknown'});
   if(!configured||!allowAtlas){ // vehicle names themselves may reveal future content
-   add({id:'vehicle-consent',kind:'setup',priority:70,title:'Consultar veículos documentados',reason:'O catálogo pode conter conteúdo futuro. Autorize a consulta para receber recomendações.',route:'inteligencia',status:'conditional'});
+   add({id:'vehicle-consent',kind:'setup',priority:70,title:'Consultar veículos documentados',reason:'O catálogo pode conter conteúdo futuro. Autorize a consulta para receber recomendações.',route:'recomendacoes',status:'conditional'});
   }else actions.push(...vehicleResults.slice(0,3));
  }
  const spatial=[];
  if(allowAtlas&&area&&goal!=='story'){
   const group=new Map(categories.map(x=>[x.key,x.group])),from=atlas.find(r=>r[0]===origin&&r[3]===area);
-  const kindMatch=r=>goal==='garage'||goal==='utility'||goal==='offroad'?r[1]==='vehicle':goal==='money'?group.get(r[1])==='Crime':goal==='collector'?group.get(r[1])==='Collectibles'&&r[1]!=='vehicle':true;
+  const kindMatch=r=>goal==='garage'||goal==='utility'||goal==='offroad'?r[1]==='vehicle':goal==='money'?['bank','gang','smash','store','safe','towatm','payday','treasure'].includes(r[1]):goal==='collector'?group.get(r[1])==='Collectibles'&&r[1]!=='vehicle':true;
   const pool=atlas.filter(r=>r[3]===area&&kindMatch(r)&&!visited.has('open-map:'+r[0])&&r[0]!==from?.[0]);
   for(const r of pool){const distance=from?Math.hypot(r[4]-from[4],r[5]-from[5]):null;spatial.push({id:'point:'+r[0],kind:'point',priority:40,title:r[2],reason:'Ponto não visitado · '+r[6]+' · disponibilidade desconhecida'+(distance===null?'':' · '+distance.toFixed(1)+' unidades do mapa'),route:'atlas',status:'unknown',point:r[0],distance,area:r[3],favorite:favorites.has('open-map:'+r[0])})}
   spatial.sort((a,b)=>Number(b.favorite)-Number(a.favorite)||(a.distance??Infinity)-(b.distance??Infinity)||a.id.localeCompare(b.id));actions.push(...spatial.slice(0,max));
