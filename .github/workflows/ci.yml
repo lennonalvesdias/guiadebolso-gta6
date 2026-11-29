@@ -42,6 +42,10 @@ jobs:
           trap 'rm -rf dist; mv dist-default dist' EXIT
           VITE_COPILOT_URL=https://copilot.example.test npm run build
           COPILOT_TEST_ENABLED=1 node tests/copilot-ui.cjs
+      - name: Atlas visual — carregamento sob demanda
+        run: |
+          node tests/atlas-visual-ui.cjs
+          LEONIDA_BROWSER=webkit node tests/atlas-visual-ui.cjs
       - name: Lockfile gerado
         if: always()
         uses: actions/upload-artifact@v4
