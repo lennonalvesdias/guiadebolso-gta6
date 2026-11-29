@@ -235,6 +235,13 @@
         "url": "https://fbritoferreira.github.io/gta6/screenshots/gta6-luxury-watch-027.webp",
         "label": "Captura do modelo/local na fonte; variante e local podem divergir"
       }
+    ],
+    "garage:paradise": [
+      {
+        "point": "garage-001",
+        "url": "https://fbritoferreira.github.io/gta6/screenshots/garage-001.jpg",
+        "label": "Captura da localização da garagem na fonte"
+      }
     ]
   }
 }
