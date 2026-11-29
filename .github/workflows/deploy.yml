@@ -33,7 +33,7 @@ jobs:
           mkdir -p _site
           cp index.html _site/
           mkdir -p _site/src
-          cp src/open-map.js _site/src/
+          cp src/open-map.js src/intel.js _site/src/
           cp -R data _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

@@ -35,4 +35,5 @@ jobs:
           path: |
             index.html
             src/open-map.js
+            src/intel.js
             data/
