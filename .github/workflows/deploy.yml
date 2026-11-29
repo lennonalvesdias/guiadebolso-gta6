@@ -28,18 +28,17 @@ jobs:
       page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Montar site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build da aplicação
         run: |
-          mkdir -p _site
-          cp index.html _site/
-          mkdir -p _site/src
-          cp src/open-map.js src/intel.js _site/src/
-          cp -R data _site/
-          touch _site/.nojekyll
+          npm install --no-package-lock
+          npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
 
@@ -52,12 +51,12 @@ jobs:
         with:
           node-version: 22
       - run: |
-          npm install --no-save --no-package-lock playwright@1.63.0
+          npm install --no-package-lock
           npx playwright install --with-deps chromium
       - name: Smoke test no site publicado
         run: |
           for i in 1 2 3 4 5; do
-            node tests/smoke.cjs "${{ needs.deploy.outputs.page_url }}" && exit 0
+            node tests/v2-smoke.cjs "${{ needs.deploy.outputs.page_url }}" && node tests/smoke.cjs "${{ needs.deploy.outputs.page_url }}legacy.html" && exit 0
             echo "Tentativa $i falhou, aguardando propagação..."; sleep 20
           done
           exit 1

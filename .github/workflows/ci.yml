@@ -17,23 +17,31 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validar módulos e catálogo
+      - name: Dependências
+        run: npm install --no-package-lock
+      - name: Validar catálogo, regras e TypeScript
         run: |
           node scripts/sync.cjs --check
-          node --test tests/*.test.cjs
-      - name: Instalar Playwright + Chromium
-        run: |
-          npm install --no-save --no-package-lock playwright@1.63.0
-          npx playwright install --with-deps chromium
-      - name: Smoke test (index.html)
+          npm test
+          npm run typecheck
+          npm run build
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Regressão da versão anterior
         run: node tests/smoke.cjs
-      - name: Preview local (artefato, sem deploy)
+      - name: V2 — mapa, progresso, mobile e offline
+        run: node tests/v2-smoke.cjs
+      - name: Preview build por PR
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
-          name: companion-preview-${{ github.event.pull_request.number }}
-          path: |
-            index.html
-            src/open-map.js
-            src/intel.js
-            data/
+          name: leonida-v2-preview
+          path: dist/
+          include-hidden-files: true
+      - name: Screenshots de homologação
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: leonida-v2-screenshots
+          path: preview-*.png
+          if-no-files-found: ignore
