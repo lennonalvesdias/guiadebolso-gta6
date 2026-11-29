@@ -45,7 +45,7 @@ const vehicles=[
  {"id":"alvino","legacy":"Principe Burnished Alvino","model":"Alvino V1","class":"Moto","area":"Starfish Island","speed":7.6,"acceleration":8.3,"handling":7.9,"offroad":2.3,"strength":4,"storage":null,"registration":null,"sale":null,"tracker":"unknown","entry":"unknown","registrable":"unknown","source":"https://www.gtabase.com/gta-6/vehicles/burnished-alvino","note":"Ficha comunitária; disponibilidade e custos finais precisam ser confirmados.","priceKind":"registration"}
 ].map(v=>({...v,checked:date}));
 const manualKeys=['standard','advanced','yago','shayna'];
-function state(s){const v=s&&typeof s==='object'?s:{},manual={};for(const k of manualKeys)if(['yes','no'].includes(v.manual?.[k]))manual[k]=v.manual[k];return {version:1,manual,wishlist:Array.isArray(v.wishlist)?[...new Set(v.wishlist.filter(id=>vehicles.some(x=>x.id===id)))]:[],minimum:Number.isFinite(v.minimum)&&v.minimum>=0?v.minimum:0}}
+function state(s){const v=s&&typeof s==='object'?s:{},manual={};for(const k of manualKeys)if(['yes','no'].includes(v.manual?.[k]))manual[k]=v.manual[k];return {...v,version:1,manual,wishlist:Array.isArray(v.wishlist)?[...new Set(v.wishlist.filter(id=>vehicles.some(x=>x.id===id)))]:[],minimum:Number.isFinite(v.minimum)&&v.minimum>=0?v.minimum:0}}
 const has=(done,key)=>!!done[key];
 function progression(done={},chapter=1,manual={},configured=true){
  return rules.map(r=>{let status='unknown';if(configured){if(chapter<r.chapter||!r.requires.every(k=>has(done,k)))status='locked';else if(r.manual)status=manual[r.manual]==='yes'?'available':manual[r.manual]==='no'?'locked':'conditional';else status='available'}return {...r,status}})
