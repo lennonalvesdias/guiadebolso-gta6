@@ -1,0 +1,10 @@
+const test=require('node:test'),assert=require('node:assert/strict'),intel=require('../src/intel.js'),{recommend}=require('../src/recommend.js');
+const player={setup:true,spoil:true,companion:{cash:40000,reserve:10000,favorites:[],visited:[]},intel:{minimum:5000,wishlist:[]}};
+const campaign={chapter:3,next:{n:'Next'},tasks:[],unlocks:intel.rules.map(r=>({...r,status:'available'})),ownedNames:[]};
+const atlas=[['a','vehicle','A','Port',1,1,'community',''],['b','vehicle','B','Port',2,2,'community',''],['c','vehicle','C','Port',3,3,'community','']];
+const run=(p={})=>recommend({player,campaign,vehicles:intel.vehicles,atlas,categories:[{key:'vehicle',group:'Collectibles'}],goal:'garage',area:'Port',origin:'a',limit:10,allowAtlas:true,intel,...p});
+test('missable takes priority, future rules hidden',()=>{const r=run({campaign:{...campaign,tasks:[{id:'future',chapter:4,status:'missable',title:'Future'},{id:'now',chapter:3,status:'missable',title:'Now'}]}});assert.equal(r[0].id,'task:now');assert.ok(!r.some(x=>x.id==='task:future'))});
+test('without consent no vehicle or point names',()=>{assert.ok(run({allowAtlas:false}).every(x=>!['vehicle','point'].includes(x.kind)))});
+test('visits and origin excluded, distance relative to game coordinates',()=>{const r=run({player:{...player,companion:{...player.companion,visited:['open-map:b']}}}).filter(x=>x.kind==='point');assert.deepEqual(r.map(x=>x.point),['c']);assert.equal(r[0].status,'unknown');assert.ok(r[0].distance>0)});
+test('unknown access never becomes available and reserve not spent',()=>{const r=run({player:{...player,companion:{...player.companion,cash:1,reserve:999999}}});assert.ok(r.filter(x=>x.kind==='vehicle').every(x=>x.status!=='available'));assert.ok(r.filter(x=>x.kind==='vehicle'&&x.cost!==null).every(x=>x.budget==='insufficient'))});
+test('setup missing hides next mission and vehicle details',()=>{const r=run({player:{...player,setup:false}});assert.equal(r[0].id,'setup');assert.ok(!r.some(x=>x.kind==='story'||x.kind==='vehicle'))});

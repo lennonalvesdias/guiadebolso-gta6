@@ -46,7 +46,16 @@ const target=process.argv[2],server=target?null:http.createServer((req,res)=>{tr
   await page.getByText('Abaixo do saldo mínimo',{exact:true}).waitFor();
   await go('carros');await page.getByRole('heading',{name:'Minha garagem'}).waitFor();assert.ok((await page.locator('main').innerText()).includes('1/79 marcados'));
   await go('relogios');await page.getByRole('heading',{name:'Relógios',exact:true}).waitFor();assert.ok((await page.locator('main').innerText()).includes('1/30 marcados'));
-  await go('game');await page.getByRole('heading',{name:'Jogue sem distrações.'}).waitFor();await page.getByRole('button',{name:'Garage Hunt'}).click();await page.getByRole('button',{name:'Mostrar locais do jogo'}).click();await page.getByRole('combobox',{name:'Região',exact:true}).selectOption('Port Gellhorn');await page.getByRole('combobox',{name:'Origem',exact:true}).selectOption({index:1});await page.getByRole('button',{name:'Montar roteiro'}).click();await page.getByRole('heading',{name:'Próximo objetivo'}).waitFor();const advance=page.getByRole('button',{name:'✓ Concluir e avançar'});await advance.click();assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('gta6guia')).gameSession.done.length===1));await go('mais');await page.getByRole('button',{name:'Exportar progresso'}).waitFor();
+  await go('game');await page.getByRole('heading',{name:'Jogue sem distrações.'}).waitFor();await page.getByRole('button',{name:'Garage Hunt'}).click();await page.getByRole('button',{name:'Mostrar locais do jogo'}).click();await page.getByRole('combobox',{name:'Região',exact:true}).selectOption('Port Gellhorn');await page.getByRole('combobox',{name:'Origem',exact:true}).selectOption({index:1});await page.getByRole('button',{name:'Montar roteiro'}).click();await page.getByRole('heading',{name:'Próximo objetivo'}).waitFor();const advance=page.getByRole('button',{name:'✓ Concluir e avançar'});await advance.click();assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('gta6guia')).gameSession.done.length===1));await go('recomendacoes');await page.getByRole('heading',{name:'O que fazer agora?'}).waitFor();
+  await page.getByRole('button',{name:'Fuga e garagem',exact:true}).click();
+  await page.getByRole('button',{name:'Autorizar catálogo e Atlas (possíveis spoilers)'}).waitFor();
+  assert.equal(await page.getByRole('button',{name:'Mostrar no Atlas',exact:true}).count(),0);
+  await page.getByRole('button',{name:'Autorizar catálogo e Atlas (possíveis spoilers)'}).click();
+  await page.getByRole('combobox',{name:'Região das recomendações'}).selectOption('Port Gellhorn');
+  await page.getByRole('button',{name:'Mostrar no Atlas',exact:true}).first().waitFor();
+  await page.getByRole('button',{name:'Abrir comparador',exact:true}).first().waitFor();
+  await page.screenshot({path:'preview-recommendations-'+(isWebKit?'webkit':'chromium')+'.png',fullPage:true});
+  await go('mais');await page.getByRole('button',{name:'Exportar progresso'}).waitFor();
   const dl=page.waitForEvent('download');await page.getByRole('button',{name:'Exportar progresso'}).click();const d=await dl;assert.equal(d.suggestedFilename(),'leonida-progress.json');
   await go('inicio');await page.getByRole('heading',{name:'Central de comando'}).waitFor();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile overflow');
