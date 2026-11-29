@@ -18,7 +18,9 @@ jobs:
         with:
           node-version: 22
       - name: Dependências
-        run: npm install --no-package-lock
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          npm audit --audit-level=high
       - name: Validar catálogo, regras e TypeScript
         run: |
           node scripts/sync.cjs --check
@@ -26,11 +28,20 @@ jobs:
           npm run typecheck
           npm run build
       - name: Instalar Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
       - name: Regressão da versão anterior
         run: node tests/smoke.cjs
       - name: V2 — mapa, progresso, mobile e offline
         run: node tests/v2-smoke.cjs
+      - name: WebKit — regressão mobile
+        run: LEONIDA_BROWSER=webkit node tests/v2-smoke.cjs
+      - name: Lockfile gerado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-lockfile
+          path: package-lock.json
+          if-no-files-found: ignore
       - name: Preview build por PR
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
